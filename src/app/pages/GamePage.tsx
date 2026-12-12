@@ -1,33 +1,16 @@
-import React, { useState, useEffect, useCallback, useRef, useLayoutEffect } from "react";
+import React, { useState, useEffect, useCallback, useRef, useLayoutEffect, useMemo } from "react";
 import { LuVolume2, LuVolumeX, LuMaximize, LuMinimize, LuPause, LuPlay, LuZap } from "react-icons/lu";
 import { Link, useNavigate, useLocation } from "react-router";
 import { DPad } from "../components/DPad";
 import { FaCaretLeft } from "react-icons/fa";
 import { IconLifeModi, IconLifeRahul, IconLifeKejriwal, IconLifeMamta, IconSwipeGesture } from "../components/Icons";
 
-// Import character assets (PNG cutouts sorted first)
-const sortPngFirst = (entries: [string, string][]) =>
-  entries
-    .sort(([a], [b]) => {
-      const aPng = a.toLowerCase().endsWith(".png") ? 0 : 1;
-      const bPng = b.toLowerCase().endsWith(".png") ? 0 : 1;
-      return aPng - bPng || a.localeCompare(b);
-    })
-    .map(([, src]) => src);
-
-const modiImgs = sortPngFirst(
-  Object.entries(import.meta.glob("./../../assets/characters/modi/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
-);
-const rahulImgs = sortPngFirst(
-  Object.entries(import.meta.glob("./../../assets/characters/rahul/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
-);
-const kejImgs = sortPngFirst(
-  Object.entries(import.meta.glob("./../../assets/characters/kejrival/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
-);
-const mamtaImgs = sortPngFirst(
-  Object.entries(import.meta.glob("./../../assets/characters/Didi/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
-);
-
+import {
+  modiImages as modiImgs,
+  rahulImages as rahulImgs,
+  kejriwalImages as kejImgs,
+  mamtaImages as mamtaImgs,
+} from "../characterAssets";
 import bonusImg from "./../../assets/characters/8.png";
 
 // Audio assets
@@ -182,16 +165,20 @@ export const GamePage: React.FC = () => {
   useEffect(() => { isMutedRef.current = isMuted; }, [isMuted]);
   useEffect(() => { isPausedRef.current = isPaused; }, [isPaused]);
 
-  // Character asset map — makes adding new characters simple
-  const CHARACTER_ASSETS: Record<string, { player: string; enemies: string[]; pelletSfx?: string; deathSfx?: string; accent?: string; accentGlow?: string; wallColor?: string; wallBorder?: string; dotColor?: string; dotGlow?: string; tagline?: string; powerLabel?: string }> = {
-    modi: { player: modiImgs[0], enemies: rahulImgs.slice(0, 3), pelletSfx: wahModi, deathSfx: khatam, accent: '#f59e0b', accentGlow: 'rgba(245,158,11,0.6)', wallColor: 'rgba(245,158,11,0.2)', wallBorder: 'rgba(245,158,11,0.55)', dotColor: 'rgba(251,191,36,0.95)', dotGlow: 'rgba(245,158,11,0.4)', tagline: 'Wah Modiji Wah!', powerLabel: 'MODI' },
-    rahul: { player: rahulImgs[2] ?? rahulImgs[0], enemies: modiImgs.slice(0, 3), pelletSfx: majaAaya, deathSfx: laureNa, accent: '#0ea5e9', accentGlow: 'rgba(14,165,233,0.6)', wallColor: 'rgba(14,165,233,0.25)', wallBorder: 'rgba(14,165,233,0.6)', dotColor: 'rgba(56,189,248,0.95)', dotGlow: 'rgba(14,165,233,0.4)', tagline: 'Maja Aaya!', powerLabel: 'RAHUL' },
-    kejrival: { player: kejImgs[0], enemies: modiImgs.slice(0, 3), pelletSfx: kejSound, deathSfx: khatam, accent: '#34d399', accentGlow: 'rgba(52,211,153,0.6)', wallColor: 'rgba(52,211,153,0.12)', wallBorder: 'rgba(52,211,153,0.35)', dotColor: 'rgba(52,211,153,0.95)', dotGlow: 'rgba(52,211,153,0.4)', tagline: 'Aap ka dost!', powerLabel: 'KEJRIVAL' },
-    mamta: { player: mamtaImgs[0], enemies: modiImgs.slice(0, 3), pelletSfx: mamtaMusic, deathSfx: khatam, accent: '#8b5cf6', accentGlow: 'rgba(139,92,246,0.6)', wallColor: 'rgba(139,92,246,0.16)', wallBorder: 'rgba(139,92,246,0.45)', dotColor: 'rgba(196,181,253,0.95)', dotGlow: 'rgba(139,92,246,0.4)', tagline: 'Khela Hobe!', powerLabel: 'DIDI' },
-  };
-
-  const assets = CHARACTER_ASSETS[characterId] ?? CHARACTER_ASSETS['modi'];
-  const playerImg = assets.player;
+  // Character asset map — uses all images per character
+  const assets = useMemo(() => {
+    const map: Record<string, { playerImgs: string[]; enemies: string[]; pelletSfx?: string; deathSfx?: string; accent?: string; accentGlow?: string; wallColor?: string; wallBorder?: string; dotColor?: string; dotGlow?: string; tagline?: string; powerLabel?: string }> = {
+      modi: { playerImgs: modiImgs, enemies: rahulImgs, pelletSfx: wahModi, deathSfx: khatam, accent: '#f59e0b', accentGlow: 'rgba(245,158,11,0.6)', wallColor: 'rgba(245,158,11,0.2)', wallBorder: 'rgba(245,158,11,0.55)', dotColor: 'rgba(251,191,36,0.95)', dotGlow: 'rgba(245,158,11,0.4)', tagline: 'Wah Modiji Wah!', powerLabel: 'MODI' },
+      rahul: { playerImgs: rahulImgs, enemies: modiImgs, pelletSfx: majaAaya, deathSfx: laureNa, accent: '#0ea5e9', accentGlow: 'rgba(14,165,233,0.6)', wallColor: 'rgba(14,165,233,0.25)', wallBorder: 'rgba(14,165,233,0.6)', dotColor: 'rgba(56,189,248,0.95)', dotGlow: 'rgba(14,165,233,0.4)', tagline: 'Maja Aaya!', powerLabel: 'RAHUL' },
+      kejrival: { playerImgs: kejImgs, enemies: modiImgs, pelletSfx: kejSound, deathSfx: khatam, accent: '#34d399', accentGlow: 'rgba(52,211,153,0.6)', wallColor: 'rgba(52,211,153,0.12)', wallBorder: 'rgba(52,211,153,0.35)', dotColor: 'rgba(52,211,153,0.95)', dotGlow: 'rgba(52,211,153,0.4)', tagline: 'Aap ka dost!', powerLabel: 'KEJRIVAL' },
+      mamta: { playerImgs: mamtaImgs, enemies: modiImgs, pelletSfx: mamtaMusic, deathSfx: khatam, accent: '#8b5cf6', accentGlow: 'rgba(139,92,246,0.6)', wallColor: 'rgba(139,92,246,0.16)', wallBorder: 'rgba(139,92,246,0.45)', dotColor: 'rgba(196,181,253,0.95)', dotGlow: 'rgba(139,92,246,0.4)', tagline: 'Khela Hobe!', powerLabel: 'DIDI' },
+    };
+    return map[characterId] ?? map['modi'];
+  }, [characterId]);
+  const playerImgs = assets.playerImgs;
+  const playerImg = isPowerModeUIVisible
+    ? playerImgs[1 % playerImgs.length]
+    : playerImgs[(3 - lives) % playerImgs.length];
   const enemyImgs = assets.enemies;
 
   const playEffect = useCallback((src: string) => {
@@ -774,7 +761,7 @@ export const GamePage: React.FC = () => {
                     <div className="absolute -inset-1 rounded-full blur-md animate-pulse"
                       style={{ background: 'rgba(229,0,255,0.55)' }} />
                   )}
-                  <img src={enemyImgs[index % enemyImgs.length]} alt="enemy"
+                  <img src={enemyImgs[(index + (isPowerModeUIVisible ? 4 : 0)) % enemyImgs.length]} alt="enemy"
                     className="relative w-full h-full rounded-full object-cover transition-all duration-200"
                     style={{
                       border: isPowerModeUIVisible ? '2px solid rgba(240,171,252,0.85)' : '1.5px solid rgba(255,255,255,0.3)',

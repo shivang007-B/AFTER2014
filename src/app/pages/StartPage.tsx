@@ -5,29 +5,12 @@ import { IconVolume, IconMute, IconShare, IconGitHub } from "../components/Icons
 import { SEOFooter } from "../components/SEOFooter";
 import { SEOContent } from "../components/SEOContent";
 
-// ── Auto-load all character images (PNG cutouts sorted first) ─────────────────
-const sortPngFirst = (entries: [string, string][]) =>
-  entries
-    .sort(([a], [b]) => {
-      const aPng = a.toLowerCase().endsWith(".png") ? 0 : 1;
-      const bPng = b.toLowerCase().endsWith(".png") ? 0 : 1;
-      return aPng - bPng || a.localeCompare(b);
-    })
-    .map(([, src]) => src);
-
-const modiImages = sortPngFirst(
-  Object.entries(import.meta.glob("./../../assets/characters/modi/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
-);
-const rahulImages = sortPngFirst(
-  Object.entries(import.meta.glob("./../../assets/characters/rahul/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
-);
-const kejImages = sortPngFirst(
-  Object.entries(import.meta.glob("./../../assets/characters/kejrival/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
-);
-const mamtaImages = sortPngFirst(
-  Object.entries(import.meta.glob("./../../assets/characters/Didi/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
-);
-
+import {
+  modiImages,
+  rahulImages,
+  kejriwalImages as kejImages,
+  mamtaImages,
+} from "../characterAssets";
 import Logo from "./../../assets/favicon.png";
 import modiMusic from "./../../assets/audio/wah-modiji-wah.mp3";
 import rahulMusic from "./../../assets/audio/maja-aaya.mp3";
@@ -440,20 +423,23 @@ export const StartPage: React.FC = () => {
                   Player 0{CHARACTERS.findIndex(c => c.id === selId) + 1}
                 </span>
               </div>
-              {/* Pose switcher pills */}
-              <div className="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 bg-black/45 border border-white/15">
-                {sel.images.map((_, i) => (
+              {/* Pose switcher mini-avatars (all character images) */}
+              <div className="flex flex-wrap items-center justify-end gap-1 rounded-full px-2 py-1 bg-black/45 border border-white/15 max-w-[75%]">
+                {sel.images.map((imgSrc, i) => (
                   <button
                     key={i}
                     type="button"
                     aria-label={`Show pose ${i + 1}`}
                     onClick={() => setHeroImgIdx(i)}
-                    className="h-2 rounded-full transition-all duration-300"
+                    className="w-6 h-6 rounded-full overflow-hidden transition-all duration-300 flex-shrink-0"
                     style={{
-                      width: heroImgIdx === i ? 22 : 8,
-                      background: heroImgIdx === i ? sel.accent : "rgba(255,255,255,0.3)",
+                      border: heroImgIdx === i ? `2px solid ${sel.accent}` : "1px solid rgba(255,255,255,0.2)",
+                      transform: heroImgIdx === i ? "scale(1.15)" : "scale(0.95)",
+                      opacity: heroImgIdx === i ? 1 : 0.65,
                     }}
-                  />
+                  >
+                    <img src={imgSrc} alt="" className="w-full h-full object-cover" />
+                  </button>
                 ))}
               </div>
             </div>
@@ -472,7 +458,7 @@ export const StartPage: React.FC = () => {
                 key={selId + heroImgIdx}
                 src={sel.images[heroImgIdx]}
                 alt={sel.name}
-                className="relative z-10 object-contain rounded-2xl transition-all duration-500 animate-[float_4.5s_ease-in-out_infinite]"
+                className="relative z-10 max-w-[85%] object-contain rounded-2xl transition-all duration-500 animate-[float_4.5s_ease-in-out_infinite]"
                 style={{
                   height: "clamp(210px, 32vw, 310px)",
                   filter: `drop-shadow(0 24px 36px rgba(0,0,0,0.65)) drop-shadow(0 0 30px ${sel.accent}45)`,

@@ -6,6 +6,7 @@ import { LuVolume2, LuVolumeX, LuPlay, LuPause, LuSparkles } from "react-icons/l
 import { IconHome, IconShare, IconInstagram, IconRefresh, IconTrophy, IconSkull, IconDownload, IconX } from "../components/Icons";
 import { SEOFooter } from "../components/SEOFooter";
 
+import { CHARACTER_IMAGE_MAP } from "../characterAssets";
 import modiVideo from "./../../assets/win/modiwin.mp4";
 import rahulVideo from "./../../assets/win/rahulwin.mp4";
 import modiLoseVideo from "./../../assets/win/modi_lose.mp4";
@@ -67,7 +68,22 @@ export const WinLossPage: React.FC = () => {
 
   const entry = VIDEO_MAP[character] ?? VIDEO_MAP['modi'];
   const videoSrc = isWin ? entry.win : entry.lose;
-  const photoSrc = entry.photo;
+  const winnerCharId = isWin ? (character in VIDEO_MAP ? character : "modi") : (character === "modi" ? "rahul" : "modi");
+  const resultPhotos = useMemo(() => {
+    const charImgs = CHARACTER_IMAGE_MAP[winnerCharId] ?? [];
+    if (isWin) {
+      return [entry.photo, ...charImgs.filter(src => src !== entry.photo)];
+    }
+    return charImgs.length > 0 ? charImgs : [entry.photo];
+  }, [isWin, entry.photo, winnerCharId]);
+  const [photoIdx, setPhotoIdx] = useState(0);
+  useEffect(() => {
+    setPhotoIdx(0);
+    if (resultPhotos.length <= 1) return;
+    const t = setInterval(() => setPhotoIdx(i => (i + 1) % resultPhotos.length), 2400);
+    return () => clearInterval(t);
+  }, [resultPhotos]);
+  const photoSrc = resultPhotos[photoIdx] ?? entry.photo;
   const winnerName = isWin ? (NAME_MAP[character] ?? NAME_MAP.modi) : (ENEMY_NAME_MAP[character] ?? NAME_MAP.modi);
   const loserName = isWin ? (ENEMY_NAME_MAP[character] ?? NAME_MAP.modi) : (NAME_MAP[character] ?? NAME_MAP.modi);
 
@@ -588,7 +604,7 @@ export const WinLossPage: React.FC = () => {
               style={{
                 width: "clamp(96px, 20vw, 144px)", height: "clamp(96px, 20vw, 144px)",
               }}>
-              <img src={photoSrc} alt="Result" className="w-full h-full object-contain p-2 drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)]" />
+              <img key={photoSrc} src={photoSrc} alt="Result" className="w-full h-full object-cover rounded-xl drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)] animate-[fade-in_0.4s_ease-out]" />
               <div className="absolute bottom-0 right-0 rounded-tl-xl p-2 glass">
                 {isWin
                   ? <IconTrophy size={18} color={accentColor} />
