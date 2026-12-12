@@ -95,12 +95,24 @@ export const WinLossPage: React.FC = () => {
 
   const accentColor = isWin ? "#0ea5e9" : "#f43f5e";
 
-  // Ensure video plays reliably even when browser autoplay policy blocks unmuted playback
+  // Ensure video plays reliably; auto-unmute on first gesture if autoplay blocked audio
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
     setVideoError(false);
     vid.muted = false;
+
+    const unmuteOnGesture = (e: Event) => {
+      if (e.target instanceof Element && e.target.closest("[data-video-audio-btn]")) return;
+      if (!vid) return;
+      vid.muted = false;
+      setIsVideoMuted(false);
+      setAutoplayBlockedAudio(false);
+      if (vid.paused) vid.play().catch(() => {});
+      window.removeEventListener("pointerdown", unmuteOnGesture);
+      window.removeEventListener("keydown", unmuteOnGesture);
+    };
+
     vid.play()
       .then(() => {
         setIsVideoMuted(false);
@@ -108,14 +120,21 @@ export const WinLossPage: React.FC = () => {
         setAutoplayBlockedAudio(false);
       })
       .catch(() => {
-        // Fallback to muted autoplay so video always plays smoothly
+        // Fallback to muted autoplay, then unmute automatically on first tap/key
         vid.muted = true;
         setIsVideoMuted(true);
         setAutoplayBlockedAudio(true);
         vid.play()
           .then(() => setIsVideoPlaying(true))
           .catch(() => setIsVideoPlaying(false));
+                window.addEventListener("pointerdown", unmuteOnGesture, { passive: true });
+        window.addEventListener("keydown", unmuteOnGesture);
       });
+
+    return () => {
+      window.removeEventListener("pointerdown", unmuteOnGesture);
+      window.removeEventListener("keydown", unmuteOnGesture);
+    };
   }, [videoSrc]);
 
   const toggleVideoMute = () => {
@@ -562,6 +581,7 @@ export const WinLossPage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
+                    data-video-audio-btn="true"
                     onClick={toggleVideoMute}
                     className="flex items-center gap-2 rounded-full px-3.5 py-1.5 glass-pill border border-white/20 hover:bg-white/15 text-xs font-bold text-white transition-all active:scale-95"
                   >

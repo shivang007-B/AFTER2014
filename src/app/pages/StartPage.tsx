@@ -17,6 +17,7 @@ import rahulMusic from "./../../assets/audio/maja-aaya.mp3";
 import kejMusic from "./../../assets/audio/kejrival.mp3";
 import mamtaMusic from "./../../assets/audio/mamta_didi.mp3";
 import { LuSparkles, LuGamepad2, LuGhost, LuTrendingDown, LuInfinity, LuTrophy } from "react-icons/lu";
+import { primeGameBgAudio } from "../audioManager";
 
 // ── Live ticker headlines ─────────────────────────────────────────────────────
 const HEADLINES = [
@@ -196,35 +197,55 @@ export const StartPage: React.FC = () => {
     return () => clearInterval(t);
   }, [selId, sel.images.length]);
 
-  // Handle Background Music
+  // Handle Background Music (auto-ON with persistent gesture unlock)
   useEffect(() => {
-    // Create audio instance if it doesn't exist
     if (!bgMusicRef.current) {
-      bgMusicRef.current = new Audio("/music.mp3");
+      const created = new Audio("/music.mp3");
+      created.preload = "auto";
+      created.loop = true;
+      bgMusicRef.current = created;
     }
 
     const audio = bgMusicRef.current;
-    audio.volume = 0.05;
+    audio.volume = 0.25;
     audio.loop = true;
 
-    const handleInteraction = () => {
-      if (!isMuted) audio.play().catch(() => { });
-      window.removeEventListener("click", handleInteraction);
-      window.removeEventListener("touchstart", handleInteraction);
+    const tryPlay = () => {
+      if (isMuted) return;
+      audio.play()
+        .then(() => {
+          window.removeEventListener("pointerdown", tryPlay);
+          window.removeEventListener("touchstart", tryPlay);
+          window.removeEventListener("keydown", tryPlay);
+          window.removeEventListener("click", tryPlay);
+        })
+        .catch(() => {});
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible" && !isMuted && audio.paused) {
+        tryPlay();
+      }
     };
 
     if (isMuted) {
       audio.pause();
     } else {
       audio.play().catch(() => {
-        window.addEventListener("click", handleInteraction);
-        window.addEventListener("touchstart", handleInteraction);
+        window.addEventListener("pointerdown", tryPlay, { passive: true });
+        window.addEventListener("touchstart", tryPlay, { passive: true });
+        window.addEventListener("keydown", tryPlay);
+        window.addEventListener("click", tryPlay);
       });
+      document.addEventListener("visibilitychange", onVisibility);
     }
 
     return () => {
-      window.removeEventListener("click", handleInteraction);
-      window.removeEventListener("touchstart", handleInteraction);
+      window.removeEventListener("pointerdown", tryPlay);
+      window.removeEventListener("touchstart", tryPlay);
+      window.removeEventListener("keydown", tryPlay);
+      window.removeEventListener("click", tryPlay);
+      document.removeEventListener("visibilitychange", onVisibility);
       audio.pause();
     };
   }, [isMuted]);
@@ -251,6 +272,8 @@ export const StartPage: React.FC = () => {
     const prev = (window as any).activeAudio as HTMLAudioElement | undefined;
     if (prev) { prev.pause(); prev.currentTime = 0; }
     (window as any).activeAudio = null;
+    // Unlock and start in-game BG music synchronously inside user gesture
+    primeGameBgAudio(isMuted);
     setTimeout(() => navigate("/game", { state: { character: selId, difficulty } }), 350);
   };
 

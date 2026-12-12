@@ -14,7 +14,7 @@ import {
 import bonusImg from "./../../assets/characters/8.png";
 
 // Audio assets
-import bgMusic from "./../../assets/audio/bg_music.mp3";
+import { getGameBgAudio } from "../audioManager";
 import wahModi from "./../../assets/audio/wah-modiji-wah.mp3";
 import majaAaya from "./../../assets/audio/maja-aaya.mp3";
 import laureNa from "./../../assets/audio/laure-na-bhujjam-x-modi.mp3";
@@ -423,23 +423,70 @@ export const GamePage: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleDirection]);
 
+  // Background Music lifecycle (auto-ON + gesture-unlock fallback)
   useEffect(() => {
-    const audio = new Audio(bgMusic);
-    audio.loop = true; audio.volume = 0.4;
+    const audio = getGameBgAudio();
+    audio.loop = true;
+    audio.volume = 0.35;
     bgMusicRef.current = audio;
+
     // Stop any START page audio carried over
     const prev = (window as any).activeAudio as HTMLAudioElement | undefined;
     if (prev) { prev.pause(); prev.currentTime = 0; }
     (window as any).activeAudio = null;
-    if (!isMuted) audio.play().catch(e => console.error(e));
+
+    const tryPlay = () => {
+      if (isMutedRef.current) return;
+      audio.play()
+        .then(() => {
+          window.removeEventListener("pointerdown", tryPlay);
+          window.removeEventListener("touchstart", tryPlay);
+          window.removeEventListener("keydown", tryPlay);
+          window.removeEventListener("click", tryPlay);
+        })
+        .catch(() => {});
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible" && !isMutedRef.current && audio.paused) {
+        tryPlay();
+      }
+    };
+
+    if (!isMutedRef.current) {
+      audio.play().catch(() => {
+        window.addEventListener("pointerdown", tryPlay, { passive: true });
+        window.addEventListener("touchstart", tryPlay, { passive: true });
+        window.addEventListener("keydown", tryPlay);
+        window.addEventListener("click", tryPlay);
+      });
+    }
+    document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
-      // Stop bg music and last effect when leaving game page
+      window.removeEventListener("pointerdown", tryPlay);
+      window.removeEventListener("touchstart", tryPlay);
+      window.removeEventListener("keydown", tryPlay);
+      window.removeEventListener("click", tryPlay);
+      document.removeEventListener("visibilitychange", onVisibility);
       audio.pause();
+      audio.currentTime = 0;
       if (lastEffectRef.current) {
         lastEffectRef.current.pause();
         lastEffectRef.current.currentTime = 0;
       }
     };
+  }, []);
+
+  // Toggle mute/unmute without restarting the track
+  useEffect(() => {
+    const audio = bgMusicRef.current;
+    if (!audio) return;
+    if (isMuted) {
+      audio.pause();
+    } else if (audio.paused) {
+      audio.play().catch(() => {});
+    }
   }, [isMuted]);
 
   // Character-specific theming for the game board
