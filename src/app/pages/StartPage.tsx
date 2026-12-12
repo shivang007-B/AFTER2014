@@ -435,7 +435,7 @@ const StartPageInner: React.FC = () => {
             {/* Frame 1: Fighter Roster Strip (no outer bg card behind labels) */}
             <div className="flex flex-col gap-3">
               <label className="text-xs font-black tracking-[3px] uppercase text-white/85">Select Character</label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 {CHARACTERS.map(char => {
                   const isSel = selId === char.id;
                   return (
@@ -458,6 +458,25 @@ const StartPageInner: React.FC = () => {
                     </button>
                   );
                 })}
+
+                {/* Upcoming Meloni Character Card */}
+                <button
+                  type="button"
+                  onClick={() => beep(360, "sine", 0.05, 0.06)}
+                  aria-label="Meloni - On It"
+                  className="col-span-2 sm:col-span-1 relative flex flex-col items-center justify-between gap-2.5 p-3.5 rounded-2xl overflow-hidden glass text-center transition-all duration-300 hover:bg-white/10 cursor-default"
+                  style={{
+                    border: "1.5px dashed rgba(244,63,94,0.5)",
+                    boxShadow: "0 10px 28px rgba(244,63,94,0.12)",
+                  }}
+                >
+                  <div className="h-20 sm:h-22 w-full flex items-center justify-center">
+                    <span className="text-3xl sm:text-2xl md:text-3xl font-black tracking-wider uppercase text-rose-400 leading-none select-none">
+                      ON IT
+                    </span>
+                  </div>
+                  <span className="text-sm font-extrabold tracking-wide text-white/90">MELONI</span>
+                </button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 {sel.stats.map(s => <StatBar key={s.l} label={s.l} val={s.v} color={sel.accentLight} />)}
