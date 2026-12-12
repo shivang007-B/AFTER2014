@@ -16,7 +16,7 @@ import winrahulPhoto from "./../../assets/win/winrahul.png";
 import kejwin from "./../../assets/win/Kejriwalwin.mp4";
 import kejlose from "./../../assets/win/kejriwal_lose.mp4";
 import winkejriwal from "./../../assets/win/winkejriwal.jpg";
-import didiWinVideo from "./../../assets/win/didiwin.mp4";
+import didiWinVideo from "./../../assets/win/didi_win.mp4";
 import didiLoseVideo from "./../../assets/win/didi_lose.mp4";
 import mamtaPhoto from "./../../assets/characters/Didi/didi (1).png";
 
