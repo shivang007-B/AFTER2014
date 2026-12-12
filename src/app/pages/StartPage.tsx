@@ -130,11 +130,10 @@ const Ticker: React.FC<{ accent: string }> = ({ accent: _accent }) => {
     return () => clearInterval(t);
   }, []);
   return (
-    <div className="flex items-center gap-3 w-full rounded-full px-3 py-2 glass-pill border border-white/10 overflow-hidden">
-      <div className="flex-shrink-0 flex items-center gap-1.5 rounded-full px-2.5 py-1"
-        style={{ background: "rgba(239,68,68,0.18)", border: "1px solid rgba(239,68,68,0.45)" }}>
+    <div className="flex items-center gap-2.5 w-full overflow-hidden py-1">
+      <div className="flex-shrink-0 flex items-center gap-1.5">
         <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-        <span className="text-[10px] font-black tracking-[2.5px] text-red-300 uppercase">Live</span>
+        <span className="text-[11px] font-black tracking-[2.5px] text-red-400 uppercase">Live</span>
       </div>
       <p className="text-xs tracking-wide flex-1 truncate font-medium text-white/85"
         style={{
@@ -327,11 +326,11 @@ export const StartPage: React.FC = () => {
         </svg>
       </div>
 
-      {/* ── Floating Header ── */}
-      <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-5 pt-3 pb-2 pointer-events-none">
-        <div className="w-full flex items-center justify-between gap-4 rounded-2xl px-4 py-2.5 glass-pill border border-white/15 pointer-events-auto shadow-[0_12px_36px_rgba(0,0,0,0.55)]">
+      {/* ── Header ── */}
+      <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-5 pt-3 pb-2.5 bg-[#04040f]/80 backdrop-blur-xl border-b border-white/10">
+        <div className="w-full flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 flex-shrink-0">
-            <div className="relative w-8 h-8 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center p-1 shadow-md">
+            <div className="relative w-8 h-8 rounded-xl overflow-hidden flex items-center justify-center">
               <img src={Logo} alt="After 2014 logo" className="w-full h-full object-contain" />
             </div>
             <span className="text-sm font-black tracking-[3px] text-white uppercase">After 2014</span>
@@ -363,23 +362,19 @@ export const StartPage: React.FC = () => {
       </header>
 
       {/* ── Main Bento Arcade Stage ── */}
-      <main className="relative z-10 w-full px-3 sm:px-5 pt-20 pb-8 flex flex-col gap-4">
+      <main className="relative z-10 w-full px-3 sm:px-5 pt-20 pb-8 flex flex-col gap-5">
 
         {/* Mobile/Tablet Ticker */}
         <div className="xl:hidden">
           <Ticker accent={sel.accent} />
         </div>
 
-        {/* ── Hero Title Banner Frame ── */}
-        <section className="rounded-3xl p-4 sm:p-6 glass-panel border border-white/12 flex flex-col md:flex-row md:items-center justify-between gap-4 relative overflow-hidden">
-          <div
-            className="absolute -right-16 -top-16 w-64 h-64 rounded-full blur-3xl opacity-25 pointer-events-none transition-colors duration-700"
-            style={{ background: sel.accent }}
-          />
+        {/* ── Hero Title Banner (no bg card behind text) ── */}
+        <section className="py-2 sm:py-3 flex flex-col md:flex-row md:items-center justify-between gap-4 relative">
           <div className="relative z-10 flex flex-col gap-2">
-            <div className="inline-flex items-center gap-2 w-fit rounded-full px-3.5 py-1 bg-white/5 border border-white/15">
-              <LuSparkles size={13} style={{ color: sel.accentLight }} />
-              <span className="text-xs font-extrabold tracking-[2px] uppercase text-white/90">
+            <div className="inline-flex items-center gap-2 w-fit">
+              <LuSparkles size={14} style={{ color: sel.accentLight }} />
+              <span className="text-xs font-extrabold tracking-[2.5px] uppercase text-white/90">
                 Modi Hai Toh Mumkin Hai
               </span>
             </div>
@@ -390,16 +385,12 @@ export const StartPage: React.FC = () => {
           </div>
 
           <div className="relative z-10 flex items-center gap-3 self-start md:self-center">
-            <div className="rounded-2xl px-5 py-3 glass border border-white/15 flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${sel.accent}22`, border: `1px solid ${sel.accent}55` }}>
-                <LuTrophy size={20} style={{ color: sel.accentLight }} />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-white/65">High Score</span>
-                <span className="text-2xl font-black tabular-nums leading-tight" style={{ color: sel.accentLight }}>
-                  {bestScore.toString().padStart(6, "0")}
-                </span>
-              </div>
+            <LuTrophy size={24} style={{ color: sel.accentLight }} />
+            <div className="flex flex-col">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-white/70">High Score</span>
+              <span className="text-2xl font-black tabular-nums leading-tight" style={{ color: sel.accentLight }}>
+                {bestScore.toString().padStart(6, "0")}
+              </span>
             </div>
           </div>
         </section>
@@ -420,8 +411,8 @@ export const StartPage: React.FC = () => {
           {/* ── RIGHT 7 COLS: Command Deck ── */}
           <div className="lg:col-span-7 flex flex-col gap-4 justify-between">
 
-            {/* Frame 1: Fighter Roster Strip */}
-            <div className="rounded-3xl glass-panel border border-white/12 p-4 sm:p-5 flex flex-col gap-3">
+            {/* Frame 1: Fighter Roster Strip (no outer bg card behind labels) */}
+            <div className="flex flex-col gap-3">
               <label className="text-xs font-black tracking-[3px] uppercase text-white/85">Select Character</label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {CHARACTERS.map(char => {
@@ -446,27 +437,27 @@ export const StartPage: React.FC = () => {
                   );
                 })}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-white/10">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 {sel.stats.map(s => <StatBar key={s.l} label={s.l} val={s.v} color={sel.accentLight} />)}
               </div>
             </div>
 
-            {/* Frame 2: Quote & Satirical Stats Split */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-              <div className="md:col-span-7 rounded-2xl px-5 py-4 flex items-center gap-3 glass border border-white/12"
+            {/* Frame 2: Quote & Satirical Stats Split (no bg card behind text) */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 py-2 border-y border-white/10">
+              <div className="md:col-span-7 flex items-center gap-3 pl-3"
                 style={{ borderLeft: `3px solid ${sel.accent}` }}>
                 <span className="text-3xl font-serif leading-none self-start" style={{ color: sel.accentLight }}>&#8220;</span>
-                <p className="text-sm italic leading-relaxed text-white/85">{sel.quote}</p>
+                <p className="text-sm italic leading-relaxed text-white/90">{sel.quote}</p>
               </div>
-              <div className="md:col-span-5 grid grid-cols-2 rounded-2xl overflow-hidden glass border border-white/12">
-                <div className="flex flex-col items-center justify-center gap-1 py-3.5 px-2 border-r border-white/10">
-                  <span className="text-[11px] uppercase tracking-wider font-bold text-white/70">Promises Kept</span>
+              <div className="md:col-span-5 grid grid-cols-2">
+                <div className="flex flex-col items-center justify-center gap-1 py-2 px-2 border-r border-white/10">
+                  <span className="text-[11px] uppercase tracking-wider font-bold text-white/75">Promises Kept</span>
                   <span className="inline-flex items-center gap-1 text-lg font-black text-rose-400">
                     <LuTrendingDown size={17} /> 0%
                   </span>
                 </div>
-                <div className="flex flex-col items-center justify-center gap-1 py-3.5 px-2">
-                  <span className="text-[11px] uppercase tracking-wider font-bold text-white/70">Terms Left</span>
+                <div className="flex flex-col items-center justify-center gap-1 py-2 px-2">
+                  <span className="text-[11px] uppercase tracking-wider font-bold text-white/75">Terms Left</span>
                   <span className="inline-flex items-center text-white/95">
                     <LuInfinity size={22} />
                   </span>
@@ -474,8 +465,8 @@ export const StartPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Frame 3: Difficulty Selector */}
-            <div className="rounded-3xl glass-panel border border-white/12 p-4 sm:p-5 flex flex-col gap-3">
+            {/* Frame 3: Difficulty Selector (no outer bg card behind label) */}
+            <div className="flex flex-col gap-3">
               <label className="text-xs font-black tracking-[3px] uppercase text-white/85">Difficulty Mode</label>
               <div className="grid grid-cols-3 gap-3">
                 {DIFFICULTY_LEVELS.map(d => {
@@ -491,7 +482,7 @@ export const StartPage: React.FC = () => {
                       <span className="text-sm font-extrabold tracking-wider uppercase" style={{ color: isSel ? d.color : "rgba(255,255,255,0.9)" }}>
                         {d.label}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-black/40 text-white/80">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white/80">
                         <LuGhost size={12} style={{ color: d.color }} /> {d.ghosts} Ghosts
                       </span>
                     </button>
@@ -520,13 +511,13 @@ export const StartPage: React.FC = () => {
           </div>
         </div>
 
-        {/* ── Developer Bento Row ── */}
-        <section className="rounded-3xl glass-panel border border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* ── Developer Row (no bg card behind text) ── */}
+        <section className="py-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-1.5 h-9 rounded-full flex-shrink-0"
               style={{ background: `linear-gradient(180deg, ${sel.accent}, transparent)` }} />
             <div className="flex flex-col gap-0.5">
-              <span className="text-[11px] tracking-[2.5px] uppercase font-bold text-white/65">Developed by</span>
+              <span className="text-[11px] tracking-[2.5px] uppercase font-bold text-white/70">Developed by</span>
               <span className="text-base font-black tracking-[1px] text-white">{DEVELOPER.name}</span>
             </div>
           </div>

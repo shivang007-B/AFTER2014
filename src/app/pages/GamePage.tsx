@@ -498,9 +498,9 @@ export const GamePage: React.FC = () => {
           style={{ boxShadow: 'inset 0 0 60px rgba(229,0,255,0.2)' }} />
       )}
 
-      {/* Header Pill */}
-      <div ref={headerRef} className="relative flex justify-center w-full px-4 pt-3 pb-2 z-[60]">
-        <div className="flex items-center justify-between w-full max-w-[800px] rounded-full px-5 py-2.5 glass-pill shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+      {/* Header Bar (no bg card behind text) */}
+      <div ref={headerRef} className="relative flex justify-center w-full px-4 pt-3 pb-1.5 z-[60]">
+        <div className="flex items-center justify-between w-full max-w-[800px] px-2 py-1.5 border-b border-white/10">
           <Link to="/" className="flex items-center gap-1.5 text-white/80 hover:text-white transition-all duration-200 font-bold tracking-widest text-xs group">
             <FaCaretLeft size={16} className="group-hover:-translate-x-0.5 transition-transform" />
             <span>MENU</span>
@@ -536,9 +536,9 @@ export const GamePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Score Area Pill */}
+      {/* Score Area (no bg card behind text) */}
       <div ref={scoreRef2} className="flex justify-center flex-shrink-0 px-4 w-full mb-2 z-[60]">
-        <div className="flex w-full max-w-[800px] items-center justify-between rounded-[24px] px-5 sm:px-6 py-2.5 glass-pill shadow-[0_6px_28px_rgba(0,0,0,0.55)]">
+        <div className="flex w-full max-w-[800px] items-center justify-between px-2 py-2">
           {/* Promises Collected = Score */}
           <div className="flex flex-col items-start gap-0.5">
             <span className="text-[10px] font-extrabold tracking-widest text-white/75 uppercase">Promises</span>
@@ -550,7 +550,7 @@ export const GamePage: React.FC = () => {
           {/* Political Lives */}
           <div className="flex flex-col items-center gap-1">
             <span className="text-[10px] font-extrabold tracking-widest text-white/75 uppercase">Terms Left</span>
-            <div className="flex gap-2.5 rounded-full px-3.5 py-1.5" style={{ background: 'rgba(0,0,0,0.45)', border: '1px solid rgba(255,255,255,0.12)' }}>
+            <div className="flex gap-2.5 py-1">
               {[...Array(3)].map((_, i) => {
                 const dim = i >= lives;
                 if (characterId === 'rahul') return <IconLifeRahul key={i} size={18} color={charAccent} dim={dim} />;
@@ -571,11 +571,10 @@ export const GamePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Relocated Power Mode Banner (Premium Floating Pill) */}
+      {/* Relocated Power Mode Banner (no bg card behind text) */}
       {isPowerModeUIVisible && (
         <div className="flex justify-center w-full px-4 mb-2 z-[60] animate-[fade-in-up_0.35s_ease-out]">
-          <div className="relative flex flex-col items-center gap-1.5 rounded-full px-7 py-2 glass shadow-[0_12px_40px_rgba(0,0,0,0.65)] border-fuchsia-400/35 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r from-purple-600/25 via-fuchsia-500/25 to-purple-600/25 animate-[shimmer_3s_linear_infinite]" />
+          <div className="relative flex flex-col items-center gap-1.5 py-1">
             <div className="relative z-10 flex items-center gap-2.5">
               <LuZap size={14} className="text-fuchsia-300 animate-pulse" />
               <span className="font-black tracking-[3.5px] text-xs uppercase text-white drop-shadow-[0_2px_10px_rgba(255,0,255,0.6)]">

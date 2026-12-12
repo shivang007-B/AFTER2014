@@ -72,7 +72,7 @@ export const SEOFooter: React.FC = () => {
 
         {/* Legal Disclaimer & Copyright */}
         <div className="flex flex-col items-center text-center gap-6 pt-4">
-          <div className="glass-panel px-6 py-4 rounded-xl border border-white/10 max-w-4xl text-left">
+          <div className="max-w-4xl text-center">
             <p className="text-xs text-white/65 leading-relaxed">
               <strong className="text-white/85">Disclaimer:</strong> This game is a work of political satire created strictly for entertainment and amusement purposes. The characters, situations, and events depicted are fictional and exaggerated. It does not represent factual events and is not affiliated with, endorsed by, or meant to accurately represent any real-life political figures, organizations, or governments.
             </p>

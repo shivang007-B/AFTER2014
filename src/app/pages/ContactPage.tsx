@@ -9,7 +9,7 @@ export const ContactPage: React.FC = () => {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[30%] bg-primary/5 blur-[100px] rounded-full" />
       </div>
 
-      <div className="max-w-2xl mx-auto w-full glass-panel p-8 md:p-12 rounded-[24px] border border-white/10 bg-white/5 shadow-2xl relative z-10 mt-safe">
+      <div className="max-w-4xl mx-auto w-full py-4 relative z-10 mt-safe">
         <Link to="/" className="inline-flex items-center gap-2 text-white/50 hover:text-white/90 transition-colors mb-8 text-sm font-bold tracking-widest uppercase mb-6 drop-shadow-md">
           <FaCaretLeft /> Back to Home
         </Link>

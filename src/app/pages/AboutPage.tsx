@@ -9,7 +9,7 @@ export const AboutPage: React.FC = () => {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[30%] bg-primary/5 blur-[100px] rounded-full" />
       </div>
 
-      <div className="max-w-3xl mx-auto w-full glass-panel p-8 md:p-12 rounded-[24px] border border-white/10 bg-white/5 shadow-2xl relative z-10 mt-safe">
+      <div className="max-w-4xl mx-auto w-full py-4 relative z-10 mt-safe">
         <Link to="/" className="inline-flex items-center gap-2 text-white/50 hover:text-white/90 transition-colors mb-8 text-sm font-bold tracking-widest uppercase mb-6 drop-shadow-md">
           <FaCaretLeft /> Back to Home
         </Link>
@@ -36,7 +36,7 @@ export const AboutPage: React.FC = () => {
             This project is developed by <strong>Shivang Singhal</strong> (<a href="https://github.com/shivang007-B" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:underline">github.com/shivang007-B</a>), dedicated to crafting fast, playful, modern web arcade experiences.
           </p>
 
-          <div className="bg-black/30 p-6 rounded-xl border border-white/5 my-8">
+          <div className="pl-4 border-l-2 border-yellow-500 my-6">
             <h3 className="font-bold text-white/90 mb-2 uppercase tracking-widest text-xs flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-yellow-500 block"></span>
               Entertainment & Satire Disclaimer

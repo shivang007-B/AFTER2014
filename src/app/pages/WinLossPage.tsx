@@ -544,15 +544,15 @@ export const WinLossPage: React.FC = () => {
             )}
           </div>
 
-          {/* ── RIGHT / BOTTOM: Framed Result Bento Panel ── */}
-          <div className="lg:col-span-6 rounded-3xl glass-panel border border-white/15 p-5 sm:p-8 flex flex-col justify-center gap-5"
+          {/* ── RIGHT / BOTTOM: Result Panel (no bg cards behind text) ── */}
+          <div className="lg:col-span-6 p-2 sm:p-4 flex flex-col justify-center gap-5"
             style={{ animation: "fade-in 0.7s ease-out" }}>
 
-          {/* Result Header + Video Controls (kept cleanly off the video) */}
+          {/* Result Header + Video Controls */}
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 rounded-full w-fit px-4 py-1.5 glass-pill border" style={{ borderColor: `${accentColor}55` }}>
-                <LuSparkles size={13} style={{ color: accentColor }} />
+              <div className="flex items-center gap-2">
+                <LuSparkles size={14} style={{ color: accentColor }} />
                 <span className="text-xs font-extrabold tracking-[3px] uppercase" style={{ color: accentColor }}>
                   {isWin ? "Mission Complete" : "Game Over"}
                 </span>
@@ -590,30 +590,25 @@ export const WinLossPage: React.FC = () => {
             </h1>
           </div>
 
-          {/* Satirical message */}
-          <div className="flex items-start gap-3 rounded-2xl px-5 py-4 glass shadow-md"
+          {/* Satirical message (no bg card behind text) */}
+          <div className="flex items-start gap-3 pl-3 py-1"
             style={{ borderLeft: `3px solid ${accentColor}` }}>
             <span className="text-2xl font-serif mt-0.5 leading-none" style={{ color: accentColor }}>&#8220;</span>
             <p className="text-sm sm:text-base italic tracking-wide text-white/90" style={{ lineHeight: 1.6 }}>{sarcasticMsg}</p>
           </div>
 
           {/* Photo + Score row */}
-          <div className="flex items-stretch gap-4">
+          <div className="flex items-center gap-5">
             {/* Character photo */}
-            <div className="relative rounded-2xl overflow-hidden flex-shrink-0 flex items-center justify-center glass-panel"
+            <div className="relative rounded-2xl overflow-hidden flex-shrink-0 flex items-center justify-center border border-white/15"
               style={{
                 width: "clamp(96px, 20vw, 144px)", height: "clamp(96px, 20vw, 144px)",
               }}>
-              <img key={photoSrc} src={photoSrc} alt="Result" className="w-full h-full object-cover rounded-xl drop-shadow-[0_8px_16px_rgba(0,0,0,0.5)] animate-[fade-in_0.4s_ease-out]" />
-              <div className="absolute bottom-0 right-0 rounded-tl-xl p-2 glass">
-                {isWin
-                  ? <IconTrophy size={18} color={accentColor} />
-                  : <IconSkull size={18} color={accentColor} />}
-              </div>
+              <img key={photoSrc} src={photoSrc} alt="Result" className="w-full h-full object-cover animate-[fade-in_0.4s_ease-out]" />
             </div>
 
-            {/* Score card */}
-            <div className="flex-1 flex flex-col justify-center rounded-2xl px-5 py-4 glass-panel">
+            {/* Score summary (no bg card behind text) */}
+            <div className="flex-1 flex flex-col justify-center">
               <div className="flex flex-col gap-1">
                 <span className="text-xs font-extrabold tracking-widest uppercase text-white/75">
                   Promises Collected
@@ -836,8 +831,8 @@ export const WinLossPage: React.FC = () => {
               Download instead
             </button>
 
-            {/* How-to steps */}
-            <div className="w-full rounded-xl p-3.5 bg-white/5 border border-white/10">
+            {/* How-to steps (no bg card behind text) */}
+            <div className="w-full pt-2 border-t border-white/10">
               <p className="text-[11px] font-black tracking-[2.5px] uppercase mb-2 text-white/70">How to post</p>
               {[
                 "Tap 'Open in Instagram Stories' above",

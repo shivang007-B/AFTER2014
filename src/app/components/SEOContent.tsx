@@ -9,7 +9,7 @@ export const SEOContent: React.FC = () => {
         <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[70%] h-[40%] bg-blue-500/5 blur-[120px] rounded-full" />
       </div>
 
-       <div className="w-full relative z-10 glass-panel p-6 sm:p-10 rounded-[28px] border border-white/15 shadow-2xl space-y-8 text-white/80 font-sans leading-relaxed">
+       <div className="w-full relative z-10 py-4 space-y-8 text-white/80 font-sans leading-relaxed">
           
           {/* Header Section */}
           <div className="space-y-6">
@@ -26,25 +26,25 @@ export const SEOContent: React.FC = () => {
           </div>
 
           {/* Value Props Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 my-10">
-            <div className="glass p-6 rounded-2xl border border-white/5 hover:border-white/10 transition-colors">
-              <FaBolt className="text-yellow-500 text-2xl mb-4" />
-              <h3 className="text-lg font-bold text-white/90 mb-2">Lightning Fast Performance</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 my-8 py-6 border-y border-white/10">
+            <div className="space-y-2">
+              <FaBolt className="text-yellow-500 text-2xl mb-2" />
+              <h3 className="text-lg font-bold text-white/90">Lightning Fast Performance</h3>
               <p className="text-sm">Built with React and native HTML5 Canvas rendering for an ultra-responsive, lag-free 60 FPS experience.</p>
             </div>
-            <div className="glass p-6 rounded-2xl border border-white/5 hover:border-white/10 transition-colors">
-              <FaMobileAlt className="text-blue-400 text-2xl mb-4" />
-              <h3 className="text-lg font-bold text-white/90 mb-2">Cross-Platform Ready</h3>
+            <div className="space-y-2">
+              <FaMobileAlt className="text-blue-400 text-2xl mb-2" />
+              <h3 className="text-lg font-bold text-white/90">Cross-Platform Ready</h3>
               <p className="text-sm">Play flawlessly on iOS, Android, PC, or Mac. PWA support allows installation directly to your home screen.</p>
             </div>
-            <div className="glass p-6 rounded-2xl border border-white/5 hover:border-white/10 transition-colors">
-              <FaGhost className="text-red-400 text-2xl mb-4" />
-              <h3 className="text-lg font-bold text-white/90 mb-2">Dynamic AI Opposition</h3>
+            <div className="space-y-2">
+              <FaGhost className="text-red-400 text-2xl mb-2" />
+              <h3 className="text-lg font-bold text-white/90">Dynamic AI Opposition</h3>
               <p className="text-sm">Outsmart ghosts powered by Breadth-First Search (BFS) pathfinding that dynamically track your movements.</p>
             </div>
-            <div className="glass p-6 rounded-2xl border border-white/5 hover:border-white/10 transition-colors">
-              <FaTrophy className="text-orange-400 text-2xl mb-4" />
-              <h3 className="text-lg font-bold text-white/90 mb-2">Difficulty Scaling</h3>
+            <div className="space-y-2">
+              <FaTrophy className="text-orange-400 text-2xl mb-2" />
+              <h3 className="text-lg font-bold text-white/90">Difficulty Scaling</h3>
               <p className="text-sm">Choose between Easy, Medium, and Hard modes depending on the level of challenge you seek.</p>
             </div>
           </div>
@@ -66,13 +66,11 @@ export const SEOContent: React.FC = () => {
             </p>
           </div>
 
-          <div className="glass p-6 rounded-2xl border-l-4 border-l-primary/50 mt-10 flex gap-4">
-            <div className="flex-1">
-              <p className="text-xs text-white/75 leading-relaxed uppercase tracking-wider font-bold mb-1">Disclaimer</p>
-              <p className="text-sm italic text-white/75">
-                After 2014 is a work of fiction and political satire created for entertainment purposes only. The characters and scenarios depicted within the game are exaggerated and do not represent real-world events, nor does the game endorse or criticize any real-life political viewpoints, figures, or parties.
-              </p>
-            </div>
+          <div className="pl-4 border-l-4 border-l-amber-400/60 mt-8">
+            <p className="text-xs text-white/75 leading-relaxed uppercase tracking-wider font-bold mb-1">Disclaimer</p>
+            <p className="text-sm italic text-white/75">
+              After 2014 is a work of fiction and political satire created for entertainment purposes only. The characters and scenarios depicted within the game are exaggerated and do not represent real-world events, nor does the game endorse or criticize any real-life political viewpoints, figures, or parties.
+            </p>
           </div>
 
        </div>
