@@ -524,11 +524,11 @@ export const WinLossPage: React.FC = () => {
   return (
     <div className="font-sans select-none" style={{ minHeight: "100dvh", background: "#04040f", position: "relative", overflow: "hidden" }}>
 
-      {/* Ambient glow */}
+      {/* Ambient glow (pure gradient, zero blur filter lag) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden bg-background">
-        <div className="absolute rounded-full blur-[140px] opacity-40"
-          style={{ top: "-10%", left: "50%", transform: "translateX(-50%)", width: "70%", height: "60%",
-            background: `radial-gradient(circle, ${accentColor}40 0%, transparent 70%)` }} />
+        <div className="absolute opacity-45"
+          style={{ top: "-15%", left: "50%", transform: "translateX(-50%)", width: "90%", height: "75%",
+            background: `radial-gradient(circle, ${accentColor}38 0%, transparent 68%)` }} />
         <div className="absolute inset-0"
           style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "32px 32px" }} />
       </div>
@@ -537,7 +537,7 @@ export const WinLossPage: React.FC = () => {
       <div className="relative z-10 w-full px-3 sm:px-5 py-4 sm:py-6 min-h-[100dvh] flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
-          {/* ── LEFT / TOP: Full-Frame Clean Video (zero text/overlays) ── */}
+          {/* ── LEFT / TOP: Full-Frame Clean Video (GPU-accelerated, zero text/overlays) ── */}
           <div className="lg:col-span-6 relative aspect-square lg:aspect-auto lg:min-h-[620px] rounded-3xl overflow-hidden bg-black border border-white/15 shadow-2xl">
             {!videoError ? (
               <video
@@ -553,6 +553,7 @@ export const WinLossPage: React.FC = () => {
                 onPause={() => setIsVideoPlaying(false)}
                 onError={() => setVideoError(true)}
                 className="absolute inset-0 w-full h-full object-cover"
+                style={{ transform: "translateZ(0)", willChange: "transform" }}
               />
             ) : (
               <img

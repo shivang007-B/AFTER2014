@@ -306,17 +306,17 @@ export const StartPage: React.FC = () => {
         transition: "opacity 0.35s ease, transform 0.35s ease",
       }}>
 
-      {/* Ambient background */}
+      {/* Ambient background (zero heavy CSS blur for 60fps smoothness) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute rounded-full blur-[140px] transition-all duration-1000"
+        <div className="absolute transition-all duration-1000"
           style={{
-            top: "-25%", right: "-15%", width: "70%", height: "70%",
-            background: `radial-gradient(circle, ${sel.accent}22 0%, transparent 70%)`
+            top: "-30%", right: "-20%", width: "85%", height: "85%",
+            background: `radial-gradient(circle, ${sel.accent}20 0%, transparent 65%)`
           }} />
-        <div className="absolute rounded-full blur-[120px] transition-all duration-1000"
+        <div className="absolute transition-all duration-1000"
           style={{
-            bottom: "-25%", left: "-15%", width: "60%", height: "60%",
-            background: `radial-gradient(circle, ${sel.accent}15 0%, transparent 70%)`
+            bottom: "-30%", left: "-20%", width: "75%", height: "75%",
+            background: `radial-gradient(circle, ${sel.accent}14 0%, transparent 65%)`
           }} />
         <div className="absolute inset-0"
           style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "30px 30px" }} />

@@ -539,10 +539,10 @@ export const GamePage: React.FC = () => {
       onTouchEnd={handleTouchEnd} 
       className="fixed inset-0 h-[100dvh] w-full flex flex-col bg-[#04040f] text-foreground font-sans overflow-hidden select-none z-[100]"
     >
-      {/* Ambient background glow */}
+      {/* Ambient background glow (zero heavy blur cost) */}
       <div className="pointer-events-none fixed inset-0 z-0">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[30%] bg-primary/5 blur-[100px] rounded-full" />
-        <div className="absolute bottom-0 right-0 w-[40%] h-[30%] bg-accent/4 blur-[100px] rounded-full" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[45%]"
+          style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 68%)' }} />
         <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px)', backgroundSize: '36px 36px' }} />
       </div>
 
@@ -650,8 +650,8 @@ export const GamePage: React.FC = () => {
       <div ref={containerRef} className="flex-1 relative flex items-center justify-center w-full min-h-0 px-2 py-2 overflow-hidden">
         {/* Ambient character floor glow under maze */}
         <div
-          className="pointer-events-none absolute w-[520px] h-[520px] rounded-full blur-[110px] opacity-25 transition-colors duration-700"
-          style={{ background: isPowerModeUIVisible ? '#e879f9' : charAccent }}
+          className="pointer-events-none absolute w-[680px] h-[680px] opacity-25 transition-colors duration-700"
+          style={{ background: `radial-gradient(circle, ${isPowerModeUIVisible ? '#e879f9' : charAccent} 0%, transparent 65%)` }}
         />
         <div
           className="relative flex-shrink-0 flex items-center justify-center overflow-hidden rounded-3xl"
