@@ -407,77 +407,14 @@ export const StartPage: React.FC = () => {
         {/* ── 12-Col Bento Grid: Showcase Frame (Left) + Command Deck (Right) ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
-          {/* ── LEFT 5 COLS: Character Cabinet Frame ── */}
-          <div className="lg:col-span-5 rounded-3xl glass-panel border border-white/15 p-5 flex flex-col justify-between relative overflow-hidden min-h-[450px]">
-            {/* Corner HUD Brackets */}
-            <span className="pointer-events-none absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 rounded-tl-lg transition-colors duration-500" style={{ borderColor: sel.accent }} />
-            <span className="pointer-events-none absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 rounded-tr-lg transition-colors duration-500" style={{ borderColor: sel.accent }} />
-            <span className="pointer-events-none absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 rounded-bl-lg transition-colors duration-500" style={{ borderColor: sel.accent }} />
-            <span className="pointer-events-none absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 rounded-br-lg transition-colors duration-500" style={{ borderColor: sel.accent }} />
-
-            {/* Top frame bar */}
-            <div className="relative z-20 flex items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-2 rounded-full px-3 py-1 bg-black/45 border border-white/15">
-                <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: sel.accent }} />
-                <span className="text-[11px] font-black tracking-[2px] uppercase text-white/85">
-                  Player 0{CHARACTERS.findIndex(c => c.id === selId) + 1}
-                </span>
-              </div>
-              {/* Pose switcher mini-avatars (all character images) */}
-              <div className="flex flex-wrap items-center justify-end gap-1 rounded-full px-2 py-1 bg-black/45 border border-white/15 max-w-[75%]">
-                {sel.images.map((imgSrc, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    aria-label={`Show pose ${i + 1}`}
-                    onClick={() => setHeroImgIdx(i)}
-                    className="w-6 h-6 rounded-full overflow-hidden transition-all duration-300 flex-shrink-0"
-                    style={{
-                      border: heroImgIdx === i ? `2px solid ${sel.accent}` : "1px solid rgba(255,255,255,0.2)",
-                      transform: heroImgIdx === i ? "scale(1.15)" : "scale(0.95)",
-                      opacity: heroImgIdx === i ? 1 : 0.65,
-                    }}
-                  >
-                    <img src={imgSrc} alt="" className="w-full h-full object-cover" />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Center Character Spotlight */}
-            <div className="relative flex-1 flex items-center justify-center my-4 min-h-[240px]">
-              <div
-                className="absolute w-60 h-60 sm:w-72 sm:h-72 rounded-full border border-dashed pointer-events-none transition-colors duration-700 animate-[spin-slow_26s_linear_infinite]"
-                style={{ borderColor: `${sel.accent}50` }}
-              />
-              <div
-                className="absolute w-48 h-48 sm:w-60 sm:h-60 rounded-full pointer-events-none transition-colors duration-700 animate-[pulse-ring_4s_ease-in-out_infinite]"
-                style={{ background: `radial-gradient(circle, ${sel.accent}35 0%, transparent 70%)` }}
-              />
-              <img
-                key={selId + heroImgIdx}
-                src={sel.images[heroImgIdx]}
-                alt={sel.name}
-                className="relative z-10 max-w-[85%] object-contain rounded-2xl transition-all duration-500 animate-[float_4.5s_ease-in-out_infinite]"
-                style={{
-                  height: "clamp(210px, 32vw, 310px)",
-                  filter: `drop-shadow(0 24px 36px rgba(0,0,0,0.65)) drop-shadow(0 0 30px ${sel.accent}45)`,
-                }}
-              />
-            </div>
-
-            {/* Bottom Character Nameplate + Live Telemetry Bars */}
-            <div className="relative z-20 rounded-2xl p-4 bg-black/50 border border-white/12 backdrop-blur-md flex flex-col gap-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white leading-none">{sel.name}</h2>
-                <div className="rounded-full px-3.5 py-1" style={{ background: `${sel.accent}22`, border: `1px solid ${sel.accent}60` }}>
-                  <span className="text-xs font-extrabold italic" style={{ color: sel.accentLight }}>"{sel.tagline}"</span>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 gap-2 pt-2.5 border-t border-white/10">
-                {sel.stats.map(s => <StatBar key={s.l} label={s.l} val={s.v} color={sel.accentLight} />)}
-              </div>
-            </div>
+          {/* ── LEFT 5 COLS: Pure Full-Frame Character Photo (zero text/buttons) ── */}
+          <div className="lg:col-span-5 relative aspect-square lg:aspect-auto lg:min-h-[540px] rounded-3xl overflow-hidden bg-black border border-white/15 shadow-2xl">
+            <img
+              key={selId + heroImgIdx}
+              src={sel.images[heroImgIdx]}
+              alt={sel.name}
+              className="absolute inset-0 w-full h-full object-cover object-top animate-[fade-in_0.45s_ease-out]"
+            />
           </div>
 
           {/* ── RIGHT 7 COLS: Command Deck ── */}
@@ -508,6 +445,9 @@ export const StartPage: React.FC = () => {
                     </button>
                   );
                 })}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-white/10">
+                {sel.stats.map(s => <StatBar key={s.l} label={s.l} val={s.v} color={sel.accentLight} />)}
               </div>
             </div>
 
