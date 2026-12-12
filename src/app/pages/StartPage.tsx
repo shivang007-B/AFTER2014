@@ -18,6 +18,7 @@ import kejMusic from "./../../assets/audio/kejrival.mp3";
 import mamtaMusic from "./../../assets/audio/mamta_didi.mp3";
 import { LuSparkles, LuGamepad2, LuGhost, LuTrendingDown, LuInfinity, LuTrophy } from "react-icons/lu";
 import { primeGameBgAudio } from "../audioManager";
+import { IntroGate, isIntroCompleted } from "../components/IntroGate";
 
 // ── Live ticker headlines ─────────────────────────────────────────────────────
 const HEADLINES = [
@@ -164,7 +165,7 @@ const StatBar: React.FC<{ label: string; val: number; color: string }> = ({ labe
 );
 
 // ── Main component ────────────────────────────────────────────────────────────
-export const StartPage: React.FC = () => {
+const StartPageInner: React.FC = () => {
   const [isMuted, setIsMuted] = useState(false);
   const bgMusicRef = useRef<HTMLAudioElement | null>(null);
   const [isShareOpen, setIsShareOpen] = useState(false);
@@ -573,4 +574,12 @@ export const StartPage: React.FC = () => {
       <ShareSheet isOpen={isShareOpen} onClose={() => setIsShareOpen(false)} />
     </div>
   );
+};
+
+export const StartPage: React.FC = () => {
+  const [introDone, setIntroDone] = useState(() => isIntroCompleted());
+  if (!introDone) {
+    return <IntroGate onComplete={() => setIntroDone(true)} />;
+  }
+  return <StartPageInner />;
 };
