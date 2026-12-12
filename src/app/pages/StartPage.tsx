@@ -34,8 +34,8 @@ const HEADLINES = [
 // ── Difficulty config ─────────────────────────────────────────────────────────
 export const DIFFICULTY_LEVELS = [
   { id: "easy", label: "Easy", subtitle: "Slow Ghosts", speed: 250, color: "#22c55e", ghosts: 1 },
-  { id: "medium", label: "Medium", subtitle: "Classic Pace", speed: 190, color: "#f97316", ghosts: 2 },
-  { id: "hard", label: "Hard", subtitle: "Fast Challenge", speed: 150, color: "#ef4444", ghosts: 3 },
+  { id: "medium", label: "Medium", subtitle: "Classic Pace", speed: 200, color: "#f97316", ghosts: 2 },
+  { id: "hard", label: "Hard", subtitle: "Fast Challenge", speed: 185, color: "#ef4444", ghosts: 3 },
 ] as const;
 
 export type DifficultyId = typeof DIFFICULTY_LEVELS[number]["id"];

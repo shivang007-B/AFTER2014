@@ -48,14 +48,14 @@ export const GamePage: React.FC = () => {
   const location = useLocation();
   const characterId = location.state?.character || 'modi';
   const difficultyId: string = location.state?.difficulty || 'medium';
-  const DIFFICULTY_SPEED: Record<string, number> = { easy: 250, medium: 190, hard: 150 };
+  const DIFFICULTY_SPEED: Record<string, number> = { easy: 250, medium: 200, hard: 185 };
   const DIFFICULTY_GHOSTS: Record<string, number> = { easy: 1, medium: 2, hard: 3 };
-  const gameSpeed = DIFFICULTY_SPEED[difficultyId] ?? 190;
+  const gameSpeed = DIFFICULTY_SPEED[difficultyId] ?? 200;
   const ghostCount = DIFFICULTY_GHOSTS[difficultyId] ?? 2;
   // Ghost AI: % of time they use BFS pathfinding (rest = smarter random walk)
-  const chaseProb = ({ easy: 0.15, medium: 0.5, hard: 0.78 } as Record<string, number>)[difficultyId] ?? 0.5;
+  const chaseProb = ({ easy: 0.15, medium: 0.45, hard: 0.65 } as Record<string, number>)[difficultyId] ?? 0.45;
   // Power mode ticks (each tick = gameSpeed ms)
-  const powerTicks = ({ easy: 55, medium: 38, hard: 28 } as Record<string, number>)[difficultyId] ?? 38;
+  const powerTicks = ({ easy: 55, medium: 40, hard: 32 } as Record<string, number>)[difficultyId] ?? 40;
 
   // Build initial ghost positions based on difficulty
   const makeGhosts = (count: number) => [
@@ -229,8 +229,10 @@ export const GamePage: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    let tick = 0;
     const loop = setInterval(() => {
       if ((window as any).isReadyPhase || isPausedRef.current) return;
+      tick++;
       
       if ((window as any).isPowerModeTimer > 0) {
           (window as any).isPowerModeTimer--;
@@ -301,7 +303,11 @@ export const GamePage: React.FC = () => {
           return null;
       };
 
-      gList.forEach((g) => {
+      // In Hard mode, let ghosts pause every 3rd tick so player can outmaneuver 3 ghosts
+      const shouldGhostsMove = difficultyId !== 'hard' || tick % 3 !== 0;
+
+      if (shouldGhostsMove) {
+        gList.forEach((g) => {
         let tX = p.x; let tY = p.y;
         const inPowerMode = (window as any).isPowerMode;
 
@@ -355,7 +361,8 @@ export const GamePage: React.FC = () => {
           const nPos = moveEntity(g.x, g.y, bestDir);
           g.x = nPos.x; g.y = nPos.y; g.dir = bestDir;
         }
-      });
+        });
+      }
 
       const colHero = gList.find(g => g.x === p.x && g.y === p.y);
       if (colHero) {
