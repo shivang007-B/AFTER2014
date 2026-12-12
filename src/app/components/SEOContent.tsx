@@ -1,79 +1,121 @@
 import React from 'react';
 import { FaBolt, FaMobileAlt, FaTrophy, FaGhost } from 'react-icons/fa';
 
+const FEATURES = [
+  {
+    icon: FaBolt,
+    color: 'text-amber-400',
+    title: '60 FPS Arcade Engine',
+    desc: 'Smooth React & HTML5 gameplay engineered for instant, lag-free browser runs.',
+  },
+  {
+    icon: FaMobileAlt,
+    color: 'text-sky-400',
+    title: 'Play Anywhere',
+    desc: 'Responsive across desktop, iOS, and Android with installable PWA support.',
+  },
+  {
+    icon: FaGhost,
+    color: 'text-rose-400',
+    title: 'Smart Ghost AI',
+    desc: 'Opposition ghosts use Breadth-First Search (BFS) pathfinding to hunt you down.',
+  },
+  {
+    icon: FaTrophy,
+    color: 'text-emerald-400',
+    title: '3 Difficulty Modes',
+    desc: 'Switch between Easy, Medium, and Hard for faster speeds and up to 4 ghosts.',
+  },
+];
+
+const HIGHLIGHTS = [
+  'Instant free browser play — no downloads, accounts, or paywalls.',
+  'Precision controls via Arrow Keys, WASD, touch swipes, or mobile D-pad.',
+  'Collect Power Pellets to turn the tables and score +200 bonus ghost captures.',
+];
+
 export const SEOContent: React.FC = () => {
   return (
-    <section className="w-full bg-[#04040f] py-12 px-3 sm:px-5 relative z-0 border-t border-white/5 overflow-hidden">
-      {/* Ambient Glow */}
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[70%] h-[40%] bg-blue-500/5 blur-[120px] rounded-full" />
+    <section className="w-full bg-[#04040f] py-12 px-3 sm:px-5 relative z-0 border-t border-white/10 overflow-hidden">
+      <div className="w-full relative z-10 space-y-10 text-white/80 font-sans leading-relaxed">
+
+        {/* Top Split Overview */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          <div className="lg:col-span-5 space-y-3">
+            <span className="text-xs font-black tracking-[3px] uppercase text-amber-400">
+              Game Overview
+            </span>
+            <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight leading-tight">
+              After 2014:{" "}
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-orange-500">
+                Modi Hai Toh Mumkin Hai
+              </span>
+            </h2>
+            <div className="h-1 w-20 rounded-full bg-gradient-to-r from-amber-500 to-transparent" />
+          </div>
+
+          <div className="lg:col-span-7 space-y-3 text-sm sm:text-base text-white/80">
+            <p className="text-base sm:text-lg text-white/90 font-medium">
+              <strong>After 2014</strong> is a fast-paced political satire maze game combining classic retro chase mechanics with modern visuals.
+            </p>
+            <p>
+              Pick your leader, clear every promise dot across the labyrinth, activate Power Mode to outsmart the opposition, and chase new high scores directly in your browser.
+            </p>
+          </div>
+        </div>
+
+        {/* 4-Column Feature Row */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 py-8 border-y border-white/10">
+          {FEATURES.map(({ icon: Icon, color, title, desc }) => (
+            <div key={title} className="space-y-2">
+              <Icon className={`${color} text-xl`} />
+              <h3 className="text-base font-bold text-white">{title}</h3>
+              <p className="text-sm text-white/75 leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom 2-Column Structured Details + Disclaimer */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <div className="md:col-span-6 space-y-4">
+            <h3 className="text-xl font-black text-white tracking-tight">Why Play After 2014</h3>
+            <ul className="space-y-2.5 text-sm text-white/80">
+              {HIGHLIGHTS.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-2 flex-shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-6 space-y-5">
+            <div className="space-y-2">
+              <h3 className="text-xl font-black text-white tracking-tight">Craft &amp; Credits</h3>
+              <p className="text-sm text-white/80">
+                Developed by{" "}
+                <a
+                  href="https://github.com/shivang007-B"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white font-semibold underline decoration-white/30 underline-offset-4 hover:text-amber-400"
+                >
+                  Shivang Singhal
+                </a>{" "}
+                as a free-to-play satirical arcade experience built for quick, replayable fun.
+              </p>
+            </div>
+
+            <div className="pl-4 border-l-2 border-amber-400/70 space-y-1">
+              <p className="text-xs text-white/85 uppercase tracking-wider font-bold">Disclaimer</p>
+              <p className="text-xs sm:text-sm italic text-white/75">
+                After 2014 is a work of fiction and political satire created strictly for entertainment. It does not represent real-world events or endorse any political figure or party.
+              </p>
+            </div>
+          </div>
+        </div>
+
       </div>
-
-       <div className="w-full relative z-10 py-4 space-y-8 text-white/80 font-sans leading-relaxed">
-          
-          {/* Header Section */}
-          <div className="space-y-6">
-            <h1 className="text-4xl md:text-5xl font-black text-white/95 tracking-tight leading-tight">
-              Play After 2014: <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-400 to-orange-500">Modi Hai Toh Mumkin Hai</span>
-            </h1>
-            <div className="h-1 w-24 rounded-full bg-gradient-to-r from-amber-500 to-transparent" />
-            <p className="text-lg md:text-xl text-white/85 font-medium">
-              Welcome to <strong>After 2014</strong>, a highly engaging and meticulously engineered browser-based arcade game that combines classic retro maze-chasing mechanics with a fun, satirical political twist.
-            </p>
-            <p className="text-base">
-              Designed for both casual gamers looking for a quick break and high-score enthusiasts aiming for the top of the leaderboards, After 2014 offers a seamless, 60-FPS experience directly in your web browser. There are no heavy downloads, no paywalls, and no complex installations required—just pure, instant arcade fun.
-            </p>
-          </div>
-
-          {/* Value Props Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 my-8 py-6 border-y border-white/10">
-            <div className="space-y-2">
-              <FaBolt className="text-yellow-500 text-2xl mb-2" />
-              <h3 className="text-lg font-bold text-white/90">Lightning Fast Performance</h3>
-              <p className="text-sm">Built with React and native HTML5 Canvas rendering for an ultra-responsive, lag-free 60 FPS experience.</p>
-            </div>
-            <div className="space-y-2">
-              <FaMobileAlt className="text-blue-400 text-2xl mb-2" />
-              <h3 className="text-lg font-bold text-white/90">Cross-Platform Ready</h3>
-              <p className="text-sm">Play flawlessly on iOS, Android, PC, or Mac. PWA support allows installation directly to your home screen.</p>
-            </div>
-            <div className="space-y-2">
-              <FaGhost className="text-red-400 text-2xl mb-2" />
-              <h3 className="text-lg font-bold text-white/90">Dynamic AI Opposition</h3>
-              <p className="text-sm">Outsmart ghosts powered by Breadth-First Search (BFS) pathfinding that dynamically track your movements.</p>
-            </div>
-            <div className="space-y-2">
-              <FaTrophy className="text-orange-400 text-2xl mb-2" />
-              <h3 className="text-lg font-bold text-white/90">Difficulty Scaling</h3>
-              <p className="text-sm">Choose between Easy, Medium, and Hard modes depending on the level of challenge you seek.</p>
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            <h2 className="text-2xl md:text-3xl font-bold text-white/90 tracking-tight">Why You Should Play After 2014</h2>
-            <p>
-              In today's fast-paced digital world, finding a game that is both entertaining and instantly accessible can be a challenge. We have meticulously fine-tuned the mechanics to ensure perfection. Whether you are using a desktop keyboard, navigating via touch-screen swipe gestures, or utilizing our on-screen digital D-pad, the controls are perfectly optimized for precision. You must navigate complex, procedurally styled labyrinths, collect all the standard points to advance, and outsmart the AI-driven "opposition" ghosts.
-            </p>
-          </div>
-
-          <div className="space-y-6">
-            <h2 className="text-2xl md:text-3xl font-bold text-white/90 tracking-tight">A Commitment to Quality Entertainment</h2>
-            <p>
-              After 2014 is carefully developed by <a href="https://github.com/shivang007-B" target="_blank" rel="noopener noreferrer" className="text-white font-semibold underline decoration-white/30 underline-offset-4 hover:text-amber-400">Shivang Singhal</a>. Our core focus was to deliver a high-quality user experience utilizing modern UI/UX design paradigms, such as deep glassmorphism aesthetics, subtle micro-animations, and striking visual contrasts.
-            </p>
-            <p>
-              This project is a completely free-to-play, satirical entertainment product. It is specifically designed to provide quick, satisfying gaming sessions that are easy to pick up but difficult to master. By providing this game free of charge, we hope to build a fun community of players who appreciate retro mechanics modernized for the web era.
-            </p>
-          </div>
-
-          <div className="pl-4 border-l-4 border-l-amber-400/60 mt-8">
-            <p className="text-xs text-white/75 leading-relaxed uppercase tracking-wider font-bold mb-1">Disclaimer</p>
-            <p className="text-sm italic text-white/75">
-              After 2014 is a work of fiction and political satire created for entertainment purposes only. The characters and scenarios depicted within the game are exaggerated and do not represent real-world events, nor does the game endorse or criticize any real-life political viewpoints, figures, or parties.
-            </p>
-          </div>
-
-       </div>
     </section>
   );
 };
