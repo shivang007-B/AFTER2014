@@ -428,10 +428,11 @@ export const StartPage: React.FC = () => {
                         <div className="absolute top-0 left-3 right-3 h-[2px] rounded-full"
                           style={{ background: char.accent }} />
                       )}
-                      <div className="w-16 h-16 rounded-2xl overflow-hidden flex items-center justify-center transition-all duration-300"
-                        style={{ background: isSel ? `${char.accent}25` : "rgba(255,255,255,0.04)", border: `1px solid ${isSel ? char.accent + '66' : "rgba(255,255,255,0.08)"}` }}>
-                        <img src={char.images[0]} alt={char.name} className="h-14 w-14 rounded-xl object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.5)] group-hover:scale-110 transition-transform" />
-                      </div>
+                      <img
+                        src={char.images[0]}
+                        alt={char.name}
+                        className="h-20 w-20 sm:h-22 sm:w-22 object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.55)] group-hover:scale-110 transition-transform duration-300"
+                      />
                       <span className="text-sm font-extrabold tracking-wide text-white">{char.name}</span>
                     </button>
                   );
