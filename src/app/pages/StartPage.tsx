@@ -16,7 +16,7 @@ import modiMusic from "./../../assets/audio/wah-modiji-wah.mp3";
 import rahulMusic from "./../../assets/audio/maja-aaya.mp3";
 import kejMusic from "./../../assets/audio/kejrival.mp3";
 import mamtaMusic from "./../../assets/audio/mamta_didi.mp3";
-import { LuSparkles, LuGamepad2, LuGhost, LuTrendingDown, LuInfinity, LuTrophy } from "react-icons/lu";
+import { LuGamepad2, LuGhost, LuTrendingDown, LuInfinity, LuTrophy } from "react-icons/lu";
 import { primeGameBgAudio } from "../audioManager";
 import { IntroGate, isIntroCompleted } from "../components/IntroGate";
 
@@ -396,12 +396,9 @@ const StartPageInner: React.FC = () => {
         {/* ── Hero Title Banner (no bg card behind text) ── */}
         <section className="py-2 sm:py-3 flex flex-col md:flex-row md:items-center justify-between gap-4 relative">
           <div className="relative z-10 flex flex-col gap-2">
-            <div className="inline-flex items-center gap-2 w-fit">
-              <LuSparkles size={14} style={{ color: sel.accentLight }} />
-              <span className="text-xs font-extrabold tracking-[2.5px] uppercase text-white/90">
-                Modi Hai Toh Mumkin Hai
-              </span>
-            </div>
+            <span className="text-xs font-extrabold tracking-[2.5px] uppercase text-white/90">
+              Modi Hai Toh Mumkin Hai
+            </span>
             <h1 className="font-black leading-[0.95] tracking-tight flex flex-wrap items-baseline gap-x-4" style={{ fontSize: "clamp(40px, 6vw, 72px)" }}>
               <span className="text-white">AFTER</span>
               <span className="transition-colors duration-500" style={{ color: sel.accent, textShadow: `0 6px 32px ${sel.accent}55` }}>2014</span>

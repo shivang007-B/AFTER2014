@@ -2,7 +2,7 @@ import React, { useState, useRef, useCallback, useEffect, useMemo } from "react"
 import { Link, useLocation, useNavigate } from "react-router";
 import { ShareSheet } from "../components/ShareSheet";
 import html2canvas from "html2canvas";
-import { LuVolume2, LuVolumeX, LuPlay, LuPause, LuSparkles } from "react-icons/lu";
+import { LuVolume2, LuVolumeX, LuPlay, LuPause } from "react-icons/lu";
 import { IconHome, IconShare, IconInstagram, IconRefresh, IconTrophy, IconSkull, IconDownload, IconX } from "../components/Icons";
 import { SEOFooter } from "../components/SEOFooter";
 
@@ -571,12 +571,9 @@ export const WinLossPage: React.FC = () => {
           {/* Result Header + Video Controls */}
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <LuSparkles size={14} style={{ color: accentColor }} />
-                <span className="text-xs font-extrabold tracking-[3px] uppercase" style={{ color: accentColor }}>
-                  {isWin ? "Mission Complete" : "Game Over"}
-                </span>
-              </div>
+              <span className="text-xs font-extrabold tracking-[3px] uppercase" style={{ color: accentColor }}>
+                {isWin ? "Mission Complete" : "Game Over"}
+              </span>
 
               {!videoError && (
                 <div className="flex items-center gap-2">

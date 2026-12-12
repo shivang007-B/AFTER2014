@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useRef, useEffect } from "react";
-import { LuSparkles, LuGamepad2, LuShieldAlert, LuVolume2, LuVolumeX } from "react-icons/lu";
+import { LuGamepad2, LuShieldAlert, LuVolume2, LuVolumeX } from "react-icons/lu";
 import { modiImages, rahulImages, kejriwalImages, mamtaImages } from "../characterAssets";
 import modiPagluVideo from "./../../assets/win/modipaglu.mp4";
 
@@ -166,12 +166,9 @@ export const IntroGate: React.FC<IntroGateProps> = ({ onComplete }) => {
       <div className="relative z-10 w-full max-w-4xl flex flex-col items-center text-center gap-6">
         {/* Top Brand + Question (no bg cards behind text) */}
         <div className="flex flex-col items-center gap-2">
-          <div className="inline-flex items-center gap-2">
-            <LuSparkles size={14} className="text-amber-400" />
-            <span className="text-xs font-black tracking-[3px] uppercase text-amber-400">
-              After 2014 &middot; Modi Hai Toh Mumkin Hai
-            </span>
-          </div>
+          <span className="text-xs font-black tracking-[3px] uppercase text-amber-400">
+            After 2014 &middot; Modi Hai Toh Mumkin Hai
+          </span>
           <h1
             className="font-black tracking-tight text-white leading-tight"
             style={{ fontSize: "clamp(30px, 5vw, 52px)" }}
