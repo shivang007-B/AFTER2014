@@ -48,14 +48,14 @@ export const GamePage: React.FC = () => {
   const location = useLocation();
   const characterId = location.state?.character || 'modi';
   const difficultyId: string = location.state?.difficulty || 'medium';
-  const DIFFICULTY_SPEED: Record<string, number> = { easy: 240, medium: 160, hard: 100 };
-  const DIFFICULTY_GHOSTS: Record<string, number> = { easy: 2, medium: 3, hard: 4 };
-  const gameSpeed = DIFFICULTY_SPEED[difficultyId] ?? 160;
-  const ghostCount = DIFFICULTY_GHOSTS[difficultyId] ?? 3;
+  const DIFFICULTY_SPEED: Record<string, number> = { easy: 250, medium: 190, hard: 150 };
+  const DIFFICULTY_GHOSTS: Record<string, number> = { easy: 1, medium: 2, hard: 3 };
+  const gameSpeed = DIFFICULTY_SPEED[difficultyId] ?? 190;
+  const ghostCount = DIFFICULTY_GHOSTS[difficultyId] ?? 2;
   // Ghost AI: % of time they use BFS pathfinding (rest = smarter random walk)
-  const chaseProb = ({ easy: 0.12, medium: 0.55, hard: 0.92 } as Record<string, number>)[difficultyId] ?? 0.55;
+  const chaseProb = ({ easy: 0.15, medium: 0.5, hard: 0.78 } as Record<string, number>)[difficultyId] ?? 0.5;
   // Power mode ticks (each tick = gameSpeed ms)
-  const powerTicks = ({ easy: 60, medium: 35, hard: 20 } as Record<string, number>)[difficultyId] ?? 35;
+  const powerTicks = ({ easy: 55, medium: 38, hard: 28 } as Record<string, number>)[difficultyId] ?? 38;
 
   // Build initial ghost positions based on difficulty
   const makeGhosts = (count: number) => [

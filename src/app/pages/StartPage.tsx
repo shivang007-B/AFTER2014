@@ -33,9 +33,9 @@ const HEADLINES = [
 
 // ── Difficulty config ─────────────────────────────────────────────────────────
 export const DIFFICULTY_LEVELS = [
-  { id: "easy", label: "Easy", subtitle: "Slow Ghosts", speed: 240, color: "#22c55e", ghosts: 2 },
-  { id: "medium", label: "Medium", subtitle: "Classic Pace", speed: 160, color: "#f97316", ghosts: 3 },
-  { id: "hard", label: "Hard", subtitle: "Full Send", speed: 100, color: "#ef4444", ghosts: 4 },
+  { id: "easy", label: "Easy", subtitle: "Slow Ghosts", speed: 250, color: "#22c55e", ghosts: 1 },
+  { id: "medium", label: "Medium", subtitle: "Classic Pace", speed: 190, color: "#f97316", ghosts: 2 },
+  { id: "hard", label: "Hard", subtitle: "Fast Challenge", speed: 150, color: "#ef4444", ghosts: 3 },
 ] as const;
 
 export type DifficultyId = typeof DIFFICULTY_LEVELS[number]["id"];
@@ -507,7 +507,7 @@ export const StartPage: React.FC = () => {
                         {d.label}
                       </span>
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white/80">
-                        <LuGhost size={12} style={{ color: d.color }} /> {d.ghosts} Ghosts
+                        <LuGhost size={12} style={{ color: d.color }} /> {d.ghosts} {d.ghosts === 1 ? "Ghost" : "Ghosts"}
                       </span>
                     </button>
                   );

@@ -24,7 +24,7 @@ const FEATURES = [
     icon: FaTrophy,
     color: 'text-emerald-400',
     title: '3 Difficulty Modes',
-    desc: 'Switch between Easy, Medium, and Hard for faster speeds and up to 4 ghosts.',
+    desc: 'Switch between Easy, Medium, and Hard for faster speeds and up to 3 ghosts.',
   },
 ];
 
