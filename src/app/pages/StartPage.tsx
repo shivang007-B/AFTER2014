@@ -1,23 +1,33 @@
 import React, { useState, useCallback, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { ShareSheet } from "../components/ShareSheet";
-import { IconVolume, IconMute, IconShare, IconInstagram, IconGitHub, IconLinkedIn } from "../components/Icons";
+import { IconVolume, IconMute, IconShare, IconGitHub } from "../components/Icons";
 import { SEOFooter } from "../components/SEOFooter";
 import { SEOContent } from "../components/SEOContent";
 
-// ── All character images ──────────────────────────────────────────────────────
-import modi5 from "./../../assets/characters/modi/5.png";
-import modi6 from "./../../assets/characters/modi/6.png";
-import modi7 from "./../../assets/characters/modi/7.png";
-import rahul1 from "./../../assets/characters/rahul/1.png";
-import rahul2 from "./../../assets/characters/rahul/2.png";
-import rahul3 from "./../../assets/characters/rahul/3.png";
-import kej1 from "./../../assets/characters/kejrival/9.png";
-import kej2 from "./../../assets/characters/kejrival/10.png";
-import kej3 from "./../../assets/characters/kejrival/11.png";
-import mamta1 from "./../../assets/characters/Didi/12.png";
-import mamta2 from "./../../assets/characters/Didi/13.png";
-import mamta3 from "./../../assets/characters/Didi/14.png";
+// ── Auto-load all character images (PNG cutouts sorted first) ─────────────────
+const sortPngFirst = (entries: [string, string][]) =>
+  entries
+    .sort(([a], [b]) => {
+      const aPng = a.toLowerCase().endsWith(".png") ? 0 : 1;
+      const bPng = b.toLowerCase().endsWith(".png") ? 0 : 1;
+      return aPng - bPng || a.localeCompare(b);
+    })
+    .map(([, src]) => src);
+
+const modiImages = sortPngFirst(
+  Object.entries(import.meta.glob("./../../assets/characters/modi/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
+);
+const rahulImages = sortPngFirst(
+  Object.entries(import.meta.glob("./../../assets/characters/rahul/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
+);
+const kejImages = sortPngFirst(
+  Object.entries(import.meta.glob("./../../assets/characters/kejrival/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
+);
+const mamtaImages = sortPngFirst(
+  Object.entries(import.meta.glob("./../../assets/characters/Didi/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
+);
+
 import Logo from "./../../assets/favicon.png";
 import modiMusic from "./../../assets/audio/wah-modiji-wah.mp3";
 import rahulMusic from "./../../assets/audio/maja-aaya.mp3";
@@ -53,8 +63,8 @@ const CHARACTERS = [
     name: "MODI JI",
     title: "The Great Pellet Collector",
     tagline: "Wah Modiji Wah!",
-    images: [modi5, modi6, modi7],
-    heroImage: modi6,
+    images: modiImages,
+    heroImage: modiImages[0],
     audio: modiMusic,
     accent: "#f59e0b", accentLight: "#fbbf24", /* Premium warm amber/gold */
     border: "rgba(245,158,11,0.2)", shadow: "rgba(245,158,11,0.15)", bg: "rgba(245,158,11,0.08)",
@@ -70,8 +80,8 @@ const CHARACTERS = [
     name: "RAHUL G",
     title: "The Maze Philosopher",
     tagline: "Maja Aaya!",
-    images: [rahul1, rahul2, rahul3],
-    heroImage: rahul1,
+    images: rahulImages,
+    heroImage: rahulImages[0],
     audio: rahulMusic,
     accent: "#0ea5e9", accentLight: "#38bdf8", /* Premium cool sky blue */
     border: "rgba(14,165,233,0.2)", shadow: "rgba(14,165,233,0.15)", bg: "rgba(14,165,233,0.08)",
@@ -87,8 +97,8 @@ const CHARACTERS = [
     name: "KEJU",
     title: "The Aam Aadmi Maze Runner",
     tagline: "Aap ka dost!",
-    images: [kej1, kej2, kej3],
-    heroImage: kej1,
+    images: kejImages,
+    heroImage: kejImages[0],
     audio: kejMusic,
     accent: "#34d399", accentLight: "#86efac",
     border: "rgba(52,211,153,0.2)", shadow: "rgba(52,211,153,0.15)", bg: "rgba(52,211,153,0.08)",
@@ -104,8 +114,8 @@ const CHARACTERS = [
     name: "DIDI",
     title: "The Maze Matriarch",
     tagline: "Khela Hobe!",
-    images: [mamta1, mamta2, mamta3],
-    heroImage: mamta1,
+    images: mamtaImages,
+    heroImage: mamtaImages[0],
     audio: mamtaMusic,
     accent: "#8b5cf6", accentLight: "#a78bfa",
     border: "rgba(139,92,246,0.2)", shadow: "rgba(139,92,246,0.15)", bg: "rgba(139,92,246,0.08)",
@@ -118,30 +128,12 @@ const CHARACTERS = [
   }
 ];
 
-const CREATORS = [
-  {
-    name: "PRINCE",
-    ig: "https://www.instagram.com/zwischenweg/",
-    gh: "https://github.com/PRINCESTR",
-    li: "https://www.linkedin.com/in/princesuthar",
-    handle: "@zwischenweg",
-    color: "#8b5cf6"
-  },
-  {
-    name: 'DARSHAN',
-    ig: "https://www.instagram.com/z__w__p_official/",
-    gh: "https://github.com/darshan3187",
-    handle: "@darshan_rajgor",
-    color: "#d93c39"
-  },
-  {
-    name: "SMIT",
-    ig: "https://www.instagram.com/sutariya_smit_/",
-    gh: "https://github.com/PRINCESTR",
-    handle: "@sutariya_smit_",
-    color: "#00e5ff"
-  }
-];
+const DEVELOPER = {
+  name: "SHIVANG SINGHAL",
+  handle: "@shivang007-B",
+  gh: "https://github.com/shivang007-B",
+  repo: "https://github.com/shivang007-B/AFTER2014",
+};
 
 // ── Ticker ────────────────────────────────────────────────────────────────────
 const Ticker: React.FC<{ accent: string }> = ({ accent: _accent }) => {
@@ -480,7 +472,7 @@ export const StartPage: React.FC = () => {
                 key={selId + heroImgIdx}
                 src={sel.images[heroImgIdx]}
                 alt={sel.name}
-                className="relative z-10 object-contain transition-all duration-500 animate-[float_4.5s_ease-in-out_infinite]"
+                className="relative z-10 object-contain rounded-2xl transition-all duration-500 animate-[float_4.5s_ease-in-out_infinite]"
                 style={{
                   height: "clamp(210px, 32vw, 310px)",
                   filter: `drop-shadow(0 24px 36px rgba(0,0,0,0.65)) drop-shadow(0 0 30px ${sel.accent}45)`,
@@ -522,9 +514,9 @@ export const StartPage: React.FC = () => {
                         <div className="absolute top-0 left-3 right-3 h-[2px] rounded-full"
                           style={{ background: char.accent }} />
                       )}
-                      <div className="w-16 h-16 rounded-2xl flex items-center justify-center transition-all duration-300"
+                      <div className="w-16 h-16 rounded-2xl overflow-hidden flex items-center justify-center transition-all duration-300"
                         style={{ background: isSel ? `${char.accent}25` : "rgba(255,255,255,0.04)", border: `1px solid ${isSel ? char.accent + '66' : "rgba(255,255,255,0.08)"}` }}>
-                        <img src={char.images[0]} alt={char.name} className="h-13 w-13 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.5)] group-hover:scale-110 transition-transform" />
+                        <img src={char.images[0]} alt={char.name} className="h-14 w-14 rounded-xl object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.5)] group-hover:scale-110 transition-transform" />
                       </div>
                       <span className="text-sm font-extrabold tracking-wide text-white">{char.name}</span>
                     </button>
@@ -602,45 +594,35 @@ export const StartPage: React.FC = () => {
           </div>
         </div>
 
-        {/* ── Credits Bento Row ── */}
-        <section className="rounded-3xl glass-panel border border-white/10 p-4 sm:p-5 flex flex-col gap-3">
-          <div className="flex items-center justify-center gap-3">
-            <div className="h-px w-10" style={{ background: `linear-gradient(90deg, transparent, ${sel.accent}80)` }} />
-            <span className="text-xs tracking-[3px] uppercase font-black text-white/75">Crafted by</span>
-            <div className="h-px w-10" style={{ background: `linear-gradient(270deg, transparent, ${sel.accent}80)` }} />
+        {/* ── Developer Bento Row ── */}
+        <section className="rounded-3xl glass-panel border border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-1.5 h-9 rounded-full flex-shrink-0"
+              style={{ background: `linear-gradient(180deg, ${sel.accent}, transparent)` }} />
+            <div className="flex flex-col gap-0.5">
+              <span className="text-[11px] tracking-[2.5px] uppercase font-bold text-white/65">Developed by</span>
+              <span className="text-base font-black tracking-[1px] text-white">{DEVELOPER.name}</span>
+            </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {CREATORS.map(c => (
-              <div key={c.name} className="flex items-center justify-between gap-3 rounded-2xl px-4 py-3 glass hover:bg-white/10 transition-all">
-                <div className="flex items-center gap-3">
-                  <div className="w-1.5 h-8 rounded-full flex-shrink-0"
-                    style={{ background: `linear-gradient(180deg, ${c.color}, transparent)` }} />
-                  <div className="flex flex-col gap-0.5">
-                    <span className="text-sm font-extrabold tracking-[1px] text-white whitespace-nowrap">{c.name}</span>
-                    <span className="text-xs tracking-wide text-white/65 whitespace-nowrap">{c.handle}</span>
-                  </div>
-                </div>
-                <div className="flex gap-1.5 flex-shrink-0">
-                  <a href={c.ig} target="_blank" rel="noopener noreferrer"
-                    className="w-8 h-8 rounded-full flex items-center justify-center transition-all bg-white/10 hover:bg-white/20"
-                    title="Instagram">
-                    <IconInstagram size={14} color="rgba(255,255,255,0.9)" />
-                  </a>
-                  <a href={c.gh} target="_blank" rel="noopener noreferrer"
-                    className="w-8 h-8 rounded-full flex items-center justify-center transition-all bg-white/10 hover:bg-white/20"
-                    title="GitHub">
-                    <IconGitHub size={14} color="rgba(255,255,255,0.9)" />
-                  </a>
-                  {c.li && (
-                    <a href={c.li} target="_blank" rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-full flex items-center justify-center transition-all bg-white/10 hover:bg-white/20"
-                      title="LinkedIn">
-                      <IconLinkedIn size={12} color="rgba(255,255,255,0.9)" />
-                    </a>
-                  )}
-                </div>
-              </div>
-            ))}
+          <div className="flex items-center gap-2.5">
+            <a
+              href={DEVELOPER.gh}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 rounded-2xl px-4 py-2.5 glass border border-white/15 hover:bg-white/15 transition-all text-white"
+            >
+              <IconGitHub size={16} color="rgba(255,255,255,0.95)" />
+              <span className="text-xs font-extrabold tracking-wider">{DEVELOPER.handle}</span>
+            </a>
+            <a
+              href={DEVELOPER.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-extrabold tracking-wider uppercase transition-all"
+              style={{ background: `${sel.accent}22`, border: `1px solid ${sel.accent}60`, color: sel.accentLight }}
+            >
+              <span>GitHub Repo</span>
+            </a>
           </div>
         </section>
       </main>

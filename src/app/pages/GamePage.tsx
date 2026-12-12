@@ -5,20 +5,30 @@ import { DPad } from "../components/DPad";
 import { FaCaretLeft } from "react-icons/fa";
 import { IconLifeModi, IconLifeRahul, IconLifeKejriwal, IconLifeMamta, IconSwipeGesture } from "../components/Icons";
 
-// Import character assets
-import modi5 from "./../../assets/characters/modi/5.png";
-import modi6 from "./../../assets/characters/modi/6.png";
-import modi7 from "./../../assets/characters/modi/7.png";
-import rahul1 from "./../../assets/characters/rahul/1.png";
-import rahul2 from "./../../assets/characters/rahul/2.png";
-import rahul3 from "./../../assets/characters/rahul/3.png";
+// Import character assets (PNG cutouts sorted first)
+const sortPngFirst = (entries: [string, string][]) =>
+  entries
+    .sort(([a], [b]) => {
+      const aPng = a.toLowerCase().endsWith(".png") ? 0 : 1;
+      const bPng = b.toLowerCase().endsWith(".png") ? 0 : 1;
+      return aPng - bPng || a.localeCompare(b);
+    })
+    .map(([, src]) => src);
+
+const modiImgs = sortPngFirst(
+  Object.entries(import.meta.glob("./../../assets/characters/modi/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
+);
+const rahulImgs = sortPngFirst(
+  Object.entries(import.meta.glob("./../../assets/characters/rahul/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
+);
+const kejImgs = sortPngFirst(
+  Object.entries(import.meta.glob("./../../assets/characters/kejrival/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
+);
+const mamtaImgs = sortPngFirst(
+  Object.entries(import.meta.glob("./../../assets/characters/Didi/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" }) as Record<string, string>)
+);
+
 import bonusImg from "./../../assets/characters/8.png";
-import kej1 from "./../../assets/characters/kejrival/9.png";
-import kej2 from "./../../assets/characters/kejrival/10.png";
-import kej3 from "./../../assets/characters/kejrival/11.png";
-import mamta1 from "./../../assets/characters/Didi/12.png";
-import mamta2 from "./../../assets/characters/Didi/13.png";
-import mamta3 from "./../../assets/characters/Didi/14.png";
 
 // Audio assets
 import bgMusic from "./../../assets/audio/bg_music.mp3";
@@ -174,10 +184,10 @@ export const GamePage: React.FC = () => {
 
   // Character asset map — makes adding new characters simple
   const CHARACTER_ASSETS: Record<string, { player: string; enemies: string[]; pelletSfx?: string; deathSfx?: string; accent?: string; accentGlow?: string; wallColor?: string; wallBorder?: string; dotColor?: string; dotGlow?: string; tagline?: string; powerLabel?: string }> = {
-    modi: { player: modi5, enemies: [rahul1, rahul2, rahul3], pelletSfx: wahModi, deathSfx: khatam, accent: '#f59e0b', accentGlow: 'rgba(245,158,11,0.6)', wallColor: 'rgba(245,158,11,0.2)', wallBorder: 'rgba(245,158,11,0.55)', dotColor: 'rgba(251,191,36,0.95)', dotGlow: 'rgba(245,158,11,0.4)', tagline: 'Wah Modiji Wah!', powerLabel: 'MODI' },
-    rahul: { player: rahul3, enemies: [modi5, modi6, modi7], pelletSfx: majaAaya, deathSfx: laureNa, accent: '#0ea5e9', accentGlow: 'rgba(14,165,233,0.6)', wallColor: 'rgba(14,165,233,0.25)', wallBorder: 'rgba(14,165,233,0.6)', dotColor: 'rgba(56,189,248,0.95)', dotGlow: 'rgba(14,165,233,0.4)', tagline: 'Maja Aaya!', powerLabel: 'RAHUL' },
-    kejrival: { player: kej1, enemies: [modi5, modi6, modi7], pelletSfx: kejSound, deathSfx: khatam, accent: '#34d399', accentGlow: 'rgba(52,211,153,0.6)', wallColor: 'rgba(52,211,153,0.12)', wallBorder: 'rgba(52,211,153,0.35)', dotColor: 'rgba(52,211,153,0.95)', dotGlow: 'rgba(52,211,153,0.4)', tagline: 'Aap ka dost!', powerLabel: 'KEJRIVAL' },
-    mamta: { player: mamta1, enemies: [modi5, modi6, modi7], pelletSfx: mamtaMusic, deathSfx: khatam, accent: '#8b5cf6', accentGlow: 'rgba(139,92,246,0.6)', wallColor: 'rgba(139,92,246,0.16)', wallBorder: 'rgba(139,92,246,0.45)', dotColor: 'rgba(196,181,253,0.95)', dotGlow: 'rgba(139,92,246,0.4)', tagline: 'Khela Hobe!', powerLabel: 'DIDI' },
+    modi: { player: modiImgs[0], enemies: rahulImgs.slice(0, 3), pelletSfx: wahModi, deathSfx: khatam, accent: '#f59e0b', accentGlow: 'rgba(245,158,11,0.6)', wallColor: 'rgba(245,158,11,0.2)', wallBorder: 'rgba(245,158,11,0.55)', dotColor: 'rgba(251,191,36,0.95)', dotGlow: 'rgba(245,158,11,0.4)', tagline: 'Wah Modiji Wah!', powerLabel: 'MODI' },
+    rahul: { player: rahulImgs[2] ?? rahulImgs[0], enemies: modiImgs.slice(0, 3), pelletSfx: majaAaya, deathSfx: laureNa, accent: '#0ea5e9', accentGlow: 'rgba(14,165,233,0.6)', wallColor: 'rgba(14,165,233,0.25)', wallBorder: 'rgba(14,165,233,0.6)', dotColor: 'rgba(56,189,248,0.95)', dotGlow: 'rgba(14,165,233,0.4)', tagline: 'Maja Aaya!', powerLabel: 'RAHUL' },
+    kejrival: { player: kejImgs[0], enemies: modiImgs.slice(0, 3), pelletSfx: kejSound, deathSfx: khatam, accent: '#34d399', accentGlow: 'rgba(52,211,153,0.6)', wallColor: 'rgba(52,211,153,0.12)', wallBorder: 'rgba(52,211,153,0.35)', dotColor: 'rgba(52,211,153,0.95)', dotGlow: 'rgba(52,211,153,0.4)', tagline: 'Aap ka dost!', powerLabel: 'KEJRIVAL' },
+    mamta: { player: mamtaImgs[0], enemies: modiImgs.slice(0, 3), pelletSfx: mamtaMusic, deathSfx: khatam, accent: '#8b5cf6', accentGlow: 'rgba(139,92,246,0.6)', wallColor: 'rgba(139,92,246,0.16)', wallBorder: 'rgba(139,92,246,0.45)', dotColor: 'rgba(196,181,253,0.95)', dotGlow: 'rgba(139,92,246,0.4)', tagline: 'Khela Hobe!', powerLabel: 'DIDI' },
   };
 
   const assets = CHARACTER_ASSETS[characterId] ?? CHARACTER_ASSETS['modi'];

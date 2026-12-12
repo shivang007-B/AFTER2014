@@ -59,7 +59,7 @@ export const SEOContent: React.FC = () => {
           <div className="space-y-6">
             <h2 className="text-2xl md:text-3xl font-bold text-white/90 tracking-tight">A Commitment to Quality Entertainment</h2>
             <p>
-              After 2014 is carefully developed by passionate independent developers (Prince &amp; Smit) under ZwP. Our core focus was to deliver a high-quality user experience utilizing modern UI/UX design paradigms, such as deep glassmorphism aesthetics, subtle micro-animations, and striking visual contrasts.
+              After 2014 is carefully developed by <a href="https://github.com/shivang007-B" target="_blank" rel="noopener noreferrer" className="text-white font-semibold underline decoration-white/30 underline-offset-4 hover:text-amber-400">Shivang Singhal</a>. Our core focus was to deliver a high-quality user experience utilizing modern UI/UX design paradigms, such as deep glassmorphism aesthetics, subtle micro-animations, and striking visual contrasts.
             </p>
             <p>
               This project is a completely free-to-play, satirical entertainment product. It is specifically designed to provide quick, satisfying gaming sessions that are easy to pick up but difficult to master. By providing this game free of charge, we hope to build a fun community of players who appreciate retro mechanics modernized for the web era.

@@ -17,7 +17,7 @@ import kejlose from "./../../assets/win/kejriwal_lose.mp4";
 import winkejriwal from "./../../assets/win/winkejriwal.jpg";
 import didiWinVideo from "./../../assets/win/didiwin.mp4";
 import didiLoseVideo from "./../../assets/win/didi_lose.mp4";
-import mamtaPhoto from "./../../assets/characters/Didi/12.png";
+import mamtaPhoto from "./../../assets/characters/Didi/didi (1).png";
 
 // Satirical result messages
 const WIN_MESSAGES = [
@@ -152,7 +152,7 @@ export const WinLossPage: React.FC = () => {
       const url = URL.createObjectURL(blob);
       setScreenshotUrl(url);
       const file = new File([blob], "after2014_score.png", { type: "image/png" });
-      const shareText = `I scored ${score} in AFTER 2014 — Modi Hai Toh Mumkin Hai! Can you beat me?\nPlay: https://modilander.vercel.app/ — Built by PRINCE & SMIT`;
+      const shareText = `I scored ${score} in AFTER 2014 — Modi Hai Toh Mumkin Hai! Can you beat me?\nPlay: https://github.com/shivang007-B/AFTER2014 — Developed by Shivang Singhal`;
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
         try { await navigator.share({ files: [file], title: "AFTER 2014 Score", text: shareText }); setIsSharing(false); return; }
         catch (err) { if ((err as Error).name === "AbortError") { setIsSharing(false); return; } }
@@ -352,21 +352,19 @@ export const WinLossPage: React.FC = () => {
     ctx.shadowBlur = 0;
     ctx.restore();
 
-    // ── @Mentions section ───────────────────────────────────────────────
+    // ── Developer section ───────────────────────────────────────────────
     const mentY = 650;
-    // Tag "Made by" label
     ctx.save(); ctx.textAlign = "center";
     ctx.font = "bold 11px Arial, sans-serif";
-    ctx.fillStyle = "rgba(255,255,255,0.2)";
+    ctx.fillStyle = "rgba(255,255,255,0.35)";
     ctx.letterSpacing = "3px";
-    ctx.fillText("MADE BY", W / 2, mentY);
+    ctx.fillText("DEVELOPED BY", W / 2, mentY);
     ctx.restore();
 
-    // @prince pill
     const drawMentionPill = (text: string, cx: number, cy: number, color: string) => {
       ctx.save();
       const metrics = ctx.measureText(text);
-      const pw = metrics.width + 32, ph = 38, px = cx - pw / 2, py = cy - ph / 2;
+      const pw = metrics.width + 36, ph = 38, px = cx - pw / 2, py = cy - ph / 2;
       const pr = 19;
       ctx.beginPath();
       ctx.moveTo(px + pr, py); ctx.lineTo(px + pw - pr, py);
@@ -380,17 +378,15 @@ export const WinLossPage: React.FC = () => {
       ctx.closePath();
       ctx.fillStyle = color + "22"; ctx.fill();
       ctx.strokeStyle = color + "55"; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = color;
+      ctx.fillStyle = "#ffffff";
       ctx.font = "bold 16px Arial, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(text, cx, cy + 6);
       ctx.restore();
     };
 
-    const igPink = "#e1306c";
-    ctx.font = "bold 16px Arial, sans-serif"; // set font before getContext measureText
-    drawMentionPill("@zwischenweg", W / 2 - 90, mentY + 36, igPink);
-    drawMentionPill("@sutariya_smit_", W / 2 + 95, mentY + 36, igPink);
+    ctx.font = "bold 16px Arial, sans-serif";
+    drawMentionPill("SHIVANG SINGHAL", W / 2, mentY + 36, PRIMARY);
 
     // ── Sarcastic message ───────────────────────────────────────────────
     ctx.save(); ctx.textAlign = "center";
@@ -424,7 +420,7 @@ export const WinLossPage: React.FC = () => {
     ctx.font = "bold 15px Arial, sans-serif";
     ctx.fillStyle = PRIMARY + "bb";
     ctx.letterSpacing = "1px";
-    ctx.fillText("github.com/PRINCESTR", W / 2, stripY + 72);
+    ctx.fillText("github.com/shivang007-B", W / 2, stripY + 72);
     ctx.font = "700 11px Arial, sans-serif";
     ctx.fillStyle = "rgba(255,255,255,0.35)";
     ctx.letterSpacing = "3px";
@@ -452,7 +448,7 @@ export const WinLossPage: React.FC = () => {
   const doShare = async () => {
     if (!storyBlob) return;
     const file = new File([storyBlob], "after2014_story.png", { type: "image/png" });
-    const shareText = `I scored ${score} in AFTER 2014 — Modi Hai Toh Mumkin Hai! Play: github.com/PRINCESTR — Made by @zwischenweg & @sutariya_smit_`;
+    const shareText = `I scored ${score} in AFTER 2014 — Modi Hai Toh Mumkin Hai! Play: github.com/shivang007-B/AFTER2014 — Developed by Shivang Singhal`;
 
     // 1. Try to copy image to clipboard so user can paste into Instagram
     let copiedToClipboard = false;
@@ -695,8 +691,11 @@ export const WinLossPage: React.FC = () => {
           </div>
 
           {/* Credits */}
-          <p className="text-center text-xs font-medium tracking-[2px] uppercase text-white/60">
-            AFTER 2014 &middot; Modi Hai Toh Mumkin Hai &middot; PRINCE &amp; SMIT
+          <p className="text-center text-xs font-medium tracking-[2px] uppercase text-white/70">
+            AFTER 2014 &middot; Developed by{" "}
+            <a href="https://github.com/shivang007-B" target="_blank" rel="noopener noreferrer" className="text-white font-bold underline decoration-white/30 underline-offset-4 hover:text-amber-300">
+              Shivang Singhal
+            </a>
           </p>
         </div>
         </div>
@@ -782,17 +781,18 @@ export const WinLossPage: React.FC = () => {
               </div>
             </div>
 
-            {/* @mentions chip row */}
+            {/* Developer chip row */}
             <div className="flex flex-col items-center gap-2 w-full">
-              <p className="text-[11px] tracking-[2.5px] uppercase font-bold text-white/65">Tagged inside card</p>
-              <div className="flex gap-2">
-                {["@zwischenweg", "@sutariya_smit_"].map(h => (
-                  <div key={h} className="flex items-center gap-1 rounded-full px-3 py-1.5"
-                    style={{ background: "rgba(225,48,108,0.18)", border: "1px solid rgba(225,48,108,0.45)" }}>
-                    <span className="text-xs font-black" style={{ color: "#f472b6" }}>{h}</span>
-                  </div>
-                ))}
-              </div>
+              <p className="text-[11px] tracking-[2.5px] uppercase font-bold text-white/65">Developed by</p>
+              <a
+                href="https://github.com/shivang007-B"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 rounded-full px-4 py-1.5 hover:brightness-125 transition-all"
+                style={{ background: "rgba(225,48,108,0.18)", border: "1px solid rgba(225,48,108,0.45)" }}
+              >
+                <span className="text-xs font-black text-white">Shivang Singhal &middot; github.com/shivang007-B</span>
+              </a>
             </div>
 
             {/* Share button */}
@@ -827,7 +827,7 @@ export const WinLossPage: React.FC = () => {
                 "Tap 'Open in Instagram Stories' above",
                 "Pick Instagram from share sheet",
                 "Tap \"Add to Story\"",
-                "Tag @zwischenweg & @sutariya_smit_",
+                "Developed by Shivang Singhal (github.com/shivang007-B)",
               ].map((step, i) => (
                 <div key={i} className="flex items-center gap-2.5 py-1">
                   <span className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black flex-shrink-0"

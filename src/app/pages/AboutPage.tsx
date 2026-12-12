@@ -31,9 +31,9 @@ export const AboutPage: React.FC = () => {
             After 2014 is engineered for performance. Built using a modern stack consisting of <strong>React, TypeScript, Vite, and HTML5 Canvas</strong>, the game ensures a flawless 60 FPS rendering loop. We implemented custom Breadth-First Search (BFS) pathfinding algorithms to create smart, responsive AI opponents that adapt to your movements in real-time. The application is also fully optimized as a Progressive Web App (PWA), meaning users can install it to their home screens for native-like performance.
           </p>
 
-          <h2 className="text-xl font-bold text-white/80 mt-6 mb-2">The Creators</h2>
+          <h2 className="text-xl font-bold text-white/80 mt-6 mb-2">The Developer</h2>
           <p>
-            This project was brought to life by <strong>Prince Suthar & Smit Sutariya</strong> under the banner of <strong>ZwP</strong>. We are a duo of passionate web developers and game designers dedicated to pushing the boundaries of what is possible within a mobile browser. Inspiration for this specific project was drawn from the creative concepts of @code.itzpa1 (Pawan Dev).
+            This project is developed by <strong>Shivang Singhal</strong> (<a href="https://github.com/shivang007-B" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:underline">github.com/shivang007-B</a>), dedicated to crafting fast, playful, modern web arcade experiences.
           </p>
 
           <div className="bg-black/30 p-6 rounded-xl border border-white/5 my-8">

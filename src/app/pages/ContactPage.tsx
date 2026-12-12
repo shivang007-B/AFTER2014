@@ -28,7 +28,7 @@ export const ContactPage: React.FC = () => {
           <div className="mt-8 flex flex-col gap-4">
             <div className="flex flex-col sm:flex-row gap-4">
               <a 
-                href="mailto:vkpk90100@gmail.com" 
+                href="mailto:shivang369ksd@gmail.com" 
                 className="flex-1 flex items-center gap-4 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors rounded-xl px-6 py-5 group"
               >
                 <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -36,21 +36,26 @@ export const ContactPage: React.FC = () => {
                 </div>
                 <div className="flex flex-col">
                   <span className="text-xs text-white/40 uppercase tracking-wider font-bold">Email Support</span>
-                  <span className="text-white font-medium text-base break-all">vkpk90100@gmail.com</span>
+                  <span className="text-white font-medium text-base break-all">shivang369ksd@gmail.com</span>
                 </div>
               </a>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <div className="flex-1 flex items-center gap-4 bg-white/5 border border-white/10 rounded-xl px-6 py-5">
+              <a
+                href="https://github.com/shivang007-B"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center gap-4 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors rounded-xl px-6 py-5"
+              >
                 <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center">
                   <FaGlobe className="text-blue-500 text-lg" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-xs text-white/40 uppercase tracking-wider font-bold">Developer Studio</span>
-                  <span className="text-white font-medium text-base">ZwP</span>
+                  <span className="text-xs text-white/40 uppercase tracking-wider font-bold">Developer</span>
+                  <span className="text-white font-medium text-base">Shivang Singhal (github.com/shivang007-B)</span>
                 </div>
-              </div>
+              </a>
 
               <div className="flex-1 flex items-center gap-4 bg-white/5 border border-white/10 rounded-xl px-6 py-5">
                 <div className="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center">

@@ -36,7 +36,7 @@ export const TermsPage: React.FC = () => {
           <section>
             <h2 className="text-xl font-bold text-white/80 mb-3 tracking-wide">3. Intellectual Property Rights</h2>
             <p>
-              All original content, features, gameplay mechanics, UI design, and functionality are owned by the creators of After 2014 (Prince & Smit) and are protected by international copyright and intellectual property laws. You may not reproduce, distribute, or create derivative works from this website without explicit permission.
+              All original content, features, gameplay mechanics, UI design, and functionality are owned by the developer of After 2014 (Shivang Singhal) and are protected by international copyright and intellectual property laws. You may not reproduce, distribute, or create derivative works from this website without explicit permission.
             </p>
           </section>
 

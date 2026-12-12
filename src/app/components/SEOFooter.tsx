@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
-import { FaTwitter, FaInstagram, FaGamepad, FaInfoCircle, FaShieldAlt, FaFileContract, FaEnvelope } from 'react-icons/fa';
+import { FaGithub, FaGamepad, FaInfoCircle, FaShieldAlt, FaFileContract, FaEnvelope } from 'react-icons/fa';
 import Logo from "../../assets/favicon.png";
 
 export const SEOFooter: React.FC = () => {
@@ -31,11 +31,9 @@ export const SEOFooter: React.FC = () => {
               India's premier web-based satirical maze arcade game. Play instantly, dodge the opposition, and secure your high score.
             </p>
             <div className="flex gap-4 mt-4">
-               <a href="https://twitter.com/intent/tweet?text=Play%20After%202014%20-%20Modi%20Hai%20Toh%20Mumkin%20Hai!%20https://modilander.vercel.app/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-white/15 hover:text-sky-400 transition-all text-white/70">
-                 <FaTwitter size={16} />
-               </a>
-               <a href="https://www.instagram.com/z___w___p/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-white/15 hover:text-pink-400 transition-all text-white/70">
-                 <FaInstagram size={16} />
+               <a href="https://github.com/shivang007-B" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass hover:bg-white/15 hover:text-white transition-all text-white/80 text-xs font-bold tracking-wider">
+                 <FaGithub size={16} />
+                 <span>github.com/shivang007-B</span>
                </a>
             </div>
           </div>
@@ -84,7 +82,7 @@ export const SEOFooter: React.FC = () => {
             <span>&copy; {new Date().getFullYear()} After 2014 Arcade Game. All rights reserved.</span>
             <span className="hidden md:inline text-white/30">•</span>
             <span>
-              Engineered by <span className="text-white/85 font-semibold">Prince &amp; Smit</span> | <a href="https://www.instagram.com/z___w___p/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors underline decoration-white/30 underline-offset-4">ZwP</a>
+              Developed by <a href="https://github.com/shivang007-B" target="_blank" rel="noopener noreferrer" className="text-white/90 hover:text-amber-300 transition-colors font-semibold underline decoration-white/30 underline-offset-4">Shivang Singhal</a>
             </span>
           </div>
         </div>

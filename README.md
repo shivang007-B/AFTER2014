@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="./public/favicon.png" alt="ModiLander Logo" width="120" height="120" style="border-radius: 20px;" />
+<img src="./public/favicon.png" alt="After 2014 Logo" width="120" height="120" style="border-radius: 20px;" />
 
-# 🏛️ MODI_LANDER
+# AFTER 2014 — Modi Hai Toh Mumkin Hai
 
 > *"Poverty is just a state of mind... unlike this maze, which is very real."*
 
-**MODI_LANDER** is India's most satirical, highly-polished arcade maze game. Play as the nation's favorite Netas, navigate the complex corridors of democracy, collect endless "promises," and sprint away from the lethal ghosts of accountability. 
+**AFTER 2014** is India's most satirical, highly-polished arcade maze game. Play as the nation's favorite Netas, navigate the complex corridors of democracy, collect endless "promises," and sprint away from the lethal ghosts of accountability. 
 
-Created by **Prince** & **Smit**.
+Developed by **Shivang Singhal** ([github.com/shivang007-B](https://github.com/shivang007-B)).
 [![Built with Vite](https://img.shields.io/badge/Vite-6.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -43,8 +43,8 @@ Created by **Prince** & **Smit**.
 
 ```bash
 # Clone the repo
-git clone https://github.com/PRINCESTR/ModiLander.git
-cd ModiLander
+git clone https://github.com/shivang007-B/AFTER2014.git
+cd AFTER2014
 
 # Install dependencies
 npm install
@@ -67,6 +67,6 @@ This project is definitively, undeniably **satire**. All characterizations, quot
 
 *If you liked the project, drop a ⭐ on the repo!*
 
-[![GitHub Stars](https://img.shields.io/github/stars/PRINCESTR/ModiLander?style=social)](https://github.com/PRINCESTR/ModiLander)
+[![GitHub Stars](https://img.shields.io/github/stars/shivang007-B/AFTER2014?style=social)](https://github.com/shivang007-B/AFTER2014)
 
 </div>

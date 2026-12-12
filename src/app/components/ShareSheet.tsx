@@ -15,7 +15,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({ isOpen, onClose, score, 
 
   if (!isOpen) return null;
 
-  const shareText = `I scored ${score || 0} points in AFTER 2014 — Modi Hai Toh Mumkin Hai! Can you beat me? Play here: https://modilander.vercel.app/ — Built by PRINCE & SMIT`;
+  const shareText = `I scored ${score || 0} points in AFTER 2014 — Modi Hai Toh Mumkin Hai! Can you beat me? Play here: https://github.com/shivang007-B/AFTER2014 — Developed by Shivang Singhal`;
   const encodedText = encodeURIComponent(shareText);
 
   const shareLinks = {
@@ -49,7 +49,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({ isOpen, onClose, score, 
             <h2 className="text-xl font-black tracking-widest text-white">
               SHARE SCORE
             </h2>
-            <span className="text-[11px] tracking-[2px] text-white/65 uppercase font-semibold">AFTER 2014 &middot; Modi Hai Toh Mumkin Hai</span>
+            <span className="text-[11px] tracking-[2px] text-white/65 uppercase font-semibold">AFTER 2014 &middot; Developed by Shivang Singhal</span>
           </div>
           <button
             onClick={onClose}
